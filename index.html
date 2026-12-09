@@ -3,321 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Авиабилеты из Кыргызстана в Россию | Tutu</title>
-<meta name="description" content="Выгодные авиабилеты для жителей Кыргызстана. Туда и обратно, с оплатой привычными картами.">
+<title>Авиабилеты из Кыргызстана в Россию — Туту</title>
+<meta name="description" content="Выгодные авиабилеты для жителей Кыргызстана. Полёты в обе стороны, оплата привычными картами, поддержка 24/7.">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#A181FF">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 
 <link rel="preconnect" href="https://cdn1.tu-tu.ru" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
-<!-- ============ HEADER ============ -->
-<header class="top">
-  <div class="container top-inner">
-    <a class="logo-link" href="https://www.tutu.ru/" aria-label="Tutu — главная страница">
-      <img class="logo" src="assets/logo-tutu-white.svg" alt="tutu">
-      <span class="logo-badge">Авиабилеты</span>
-    </a>
+<!-- ======================= ХЕДЕР + ГЕРОЙ ======================= -->
+<div class="head-wrap">
 
-    <nav class="lang" aria-label="Язык">
-      <a href="?lang=kg" class="lang__item" data-lang="kg">
-        <img src="assets/flag-kg.svg" alt="" class="lang__flag"> KG
+  <header class="top">
+    <div class="container top-inner">
+      <a class="logo-link" href="https://www.tutu.ru/" aria-label="Туту — главная страница">
+        <img class="logo" src="assets/logo-tutu-white.svg" alt="tutu">
+        <span class="logo-badge">Авиабилеты</span>
       </a>
-      <a href="?lang=ru" class="lang__item is-active" data-lang="ru" aria-current="true">
-        <img src="assets/flag-ru.svg" alt="" class="lang__flag"> RU
-      </a>
-    </nav>
-  </div>
-</header>
 
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="container hero-inner">
-    <div class="hero-content">
-      <h1 class="hero-title">Выгодные полёты<br>в обе стороны</h1>
-
-      <div class="hero-meta">
-        <span class="hero-meta__item">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2Zm1 5v5.59l4.24 4.24-1.41 1.41L11 13V7h2Z"/></svg>
-          23 года работаем для вас
-        </span>
-        <span class="hero-meta__item">★★★★★ 4.7 — оценка приложения</span>
-      </div>
-
-      <div class="pay-cards" aria-label="Доступные способы оплаты">
-        <img src="assets/card-humo.png" alt="HUMO">
-        <img src="assets/card-uzum.png" alt="UZUM">
-        <img src="assets/card-mastercard.png" alt="Mastercard">
-        <img src="assets/card-visa.png" alt="Visa">
-      </div>
+      <nav class="lang" aria-label="Язык интерфейса">
+        <a href="?lang=kg" class="lang__item" data-lang="kg">
+          <img class="lang__flag" src="assets/flag-kg.svg" alt=""><span>KG</span>
+        </a>
+        <a href="?lang=ru" class="lang__item is-active" data-lang="ru" aria-current="true">
+          <img class="lang__flag" src="assets/flag-ru.svg" alt=""><span>RU</span>
+        </a>
+      </nav>
     </div>
+  </header>
 
-    <img class="hero-plane" src="assets/plane-hero.png" alt="" aria-hidden="true">
+  <section class="hero">
+    <img class="hero__plane" src="assets/plane-hero.png" alt="" aria-hidden="true">
 
-    <!-- Форма поиска -->
-    <form class="search-form" id="search-form">
-      <div class="search-field" data-role="from">
-        <span class="search-field__label">Откуда</span>
-        <input class="search-field__input" type="text" value="Бишкек" autocomplete="off">
-      </div>
-
-      <button type="button" class="search-swap" aria-label="Поменять местами">
-        <span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 4 4 7l3 3M4 7h13M17 20l3-3-3-3M20 17H7"/></svg></span>
-      </button>
-
-      <div class="search-field" data-role="to">
-        <span class="search-field__label">Куда</span>
-        <input class="search-field__input" type="text" value="Москва" autocomplete="off">
-      </div>
-
-      <div class="search-field search-field--date" data-role="date">
-        <span class="search-field__label">Когда</span>
-        <span class="search-field__value">15 дек, вс</span>
-        <span class="search-field__hint">Сегодня&nbsp;&nbsp;Завтра</span>
-      </div>
-
-      <div class="search-field search-field--date" data-role="return">
-        <span class="search-field__label">Обратно</span>
-        <span class="search-field__value search-field__value--muted">Обратно</span>
-        <span class="search-field__hint">Завтра&nbsp;&nbsp;Послезавтра</span>
-      </div>
-
-      <div class="search-field" data-role="pax">
-        <span class="search-field__label">Кто летит</span>
-        <span class="search-field__value">1 пассажир, эконом</span>
-      </div>
-
-      <button type="submit" class="search-submit">Найти авиабилеты</button>
-    </form>
-
-    <label class="hotels-toggle">
-      <input type="checkbox" id="hotels-toggle-input">
-      <span class="hotels-toggle__switch"></span>
-      Искать отели в новой вкладке
-    </label>
-  </div>
-</section>
-
-<!-- ============ ПРОМОКОД ============ -->
-<section class="section promo-section">
-  <div class="container">
-    <div class="promo-strip">
-      <div class="promo-strip__text">
-        <h2 class="promo-strip__title">Экономьте с промокодом</h2>
-        <p class="promo-strip__sub">Скидка 15% на авиабилеты для более выгодного перелёта</p>
-        <button type="button" class="promo-copy" data-promo-code="INTAVIATUTU" aria-label="Скопировать промокод INTAVIATUTU">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 16.5V5a1 1 0 0 1 1-1h11.5"/><rect x="8" y="8" width="12" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          <span class="promo-copy__code">INTAVIATUTU</span>
-        </button>
-        <p class="promo-strip__expiry">промокод действует до 31 декабря 2026 года</p>
-      </div>
-      <img class="promo-strip__photo" src="assets/banner-discount.png" alt="">
-    </div>
-  </div>
-</section>
-
-<!-- ============ КОНТРОЛИРУЙТЕ ПОЕЗДКУ ============ -->
-<section class="section">
-  <div class="container">
-    <h2 class="section-title">Контролируйте вашу поездку</h2>
-
-    <div class="control-grid">
-      <article class="control-card">
-        <h3>Статус заказа онлайн</h3>
-        <p>В любой момент проверьте статус брони, детали рейса и информацию о билете</p>
-        <img class="control-card__num" src="assets/num-1.svg" alt="">
-      </article>
-
-      <article class="control-card">
-        <h3>Изменение данных пассажира</h3>
-        <p>Если заметили ошибку в данных пассажира, поможем её исправить через поддержку, быстро и без лишних сложностей</p>
-        <img class="control-card__num" src="assets/num-2.svg" alt="">
-      </article>
-
-      <article class="control-card">
-        <h3>Уведомления о рейсе</h3>
-        <p>Сообщим, если изменится время вылета, рейс или другие детали поездки</p>
-        <img class="control-card__num" src="assets/num-3.svg" alt="">
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ПОПУЛЯРНЫЕ НАПРАВЛЕНИЯ ============ -->
-<section class="section section--routes" id="routes">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <h2 class="section-title">Популярные направления</h2>
-        <p class="section-sub">Куда летают чаще всего</p>
-      </div>
-      <a class="see-all" href="#">
-        Все направления
-        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
-      </a>
-    </div>
-
-    <div class="carousel-wrap">
-      <div class="route-row" id="routes-row">
-        <!-- Карточки направлений генерируются JS из массива ROUTES в script.js -->
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ БАННЕР "ЛЕТИМ В РОССИЮ" ============ -->
-<section class="section">
-  <div class="container">
-    <div class="fly-banner">
-      <img class="fly-banner__photo" src="assets/banner-plane-window.png" alt="">
-      <div class="fly-banner__content">
-        <h2 class="fly-banner__title">
-          <span class="fly-banner__line">ЛЕТИМ</span>
-          <img src="assets/label-v-rossiyu.svg" alt="в Россию" class="fly-banner__label">
-        </h2>
-        <p class="fly-banner__sub">Выгодные авиабилеты для жителей Кыргызстана</p>
-        <a class="fly-banner__cta" href="#search-form">Выбрать билет</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ДУМАЕМ О ВАШЕМ КОМФОРТЕ ============ -->
-<section class="section">
-  <div class="container">
-    <h2 class="section-title">Думаем о вашем комфорте в дороге</h2>
-
-    <div class="comfort-grid">
-      <article class="comfort-card comfort-card--icon">
-        <h3>Билеты и отели с оплатой позже</h3>
-        <img class="comfort-card__art" src="assets/icon-wallet-timer.png" alt="">
-      </article>
-
-      <article class="comfort-card comfort-card--stat">
-        <img class="comfort-card__sticker" src="assets/sticker-42mln.png" alt="">
-        <h3>путешествуют с нами</h3>
-      </article>
-
-      <article class="comfort-card comfort-card--stat">
-        <h3>23 года делаем поездки удобнее</h3>
-      </article>
-
-      <article class="comfort-card comfort-card--icon">
-        <h3>Услуга возврата полной стоимости билета</h3>
-        <img class="comfort-card__art" src="assets/icon-100percent.png" alt="">
-      </article>
-
-      <article class="comfort-card comfort-card--stat comfort-card--wide">
-        <h3>Реальная поддержка на всём пути</h3>
-        <img class="comfort-card__sticker" src="assets/sticker-247.png" alt="">
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FAQ ============ -->
-<section class="section section--faq" id="faq">
-  <div class="container">
-    <h2 class="section-title">Отвечаем на важные вопросы</h2>
-
-    <div class="faq" id="faq-list">
-      <details class="faq-item">
-        <summary>Что такое «Оплатить позже» и как это работает?<span class="faq-plus" aria-hidden="true"></span></summary>
-        <p>Вы можете забронировать билет сейчас, а оплатить его позже — цена фиксируется на время брони и не изменится, даже если билет подорожает. Срок, до которого нужно оплатить, покажем при оформлении заказа. Если не оплатить вовремя, бронь отменится.</p>
-      </details>
-
-      <details class="faq-item">
-        <summary>Куда применить промокод на скидку?<span class="faq-plus" aria-hidden="true"></span></summary>
-        <p>Промокод нужно ввести на странице оплаты при оформлении заказа — просто вставьте код в специальное поле, и скидка применится автоматически.</p>
-      </details>
-
-      <details class="faq-item">
-        <summary>Можно ли обменять или вернуть билет?<span class="faq-plus" aria-hidden="true"></span></summary>
-        <p>Да, в большинстве случаев билет можно вернуть или обменять. Условия зависят от тарифа: по одним тарифам возврат и обмен бесплатны, по другим — с удержанием сбора авиакомпании. Точные условия вашего тарифа видны при покупке билета, а оформить возврат или обмен можно в личном кабинете.</p>
-      </details>
-
-      <details class="faq-item">
-        <summary>Какая есть программа лояльности?<span class="faq-plus" aria-hidden="true"></span></summary>
-        <p>На tutu.ru действует программа лояльности «Плюшки» — за покупки вы получаете кешбэк баллами, которые можно потратить на следующие поездки. Чем активнее пользуетесь сервисом, тем выше уровень и больше привилегий и скидок.</p>
-      </details>
-
-      <details class="faq-item">
-        <summary>Что проверить перед покупкой билета?<span class="faq-plus" aria-hidden="true"></span></summary>
-        <p>Перед оплатой внимательно проверьте: правильность написания имени и фамилии пассажира (как в загранпаспорте), даты и время вылета, количество пересадок, а также условия тарифа — можно ли вернуть или обменять билет.</p>
-      </details>
-
-      <details class="faq-item">
-        <summary>Куда обратиться, если остались вопросы?<span class="faq-plus" aria-hidden="true"></span></summary>
-        <p>Напишите нам в чат поддержки. Мы на связи круглосуточно и отвечаем на русском языке.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FOOTER ============ -->
-<footer class="footer">
-  <div class="container">
-    <img class="footer-logo" src="assets/logo-tutu-white.svg" alt="tutu">
-
-    <div class="footer-grid">
-      <div class="footer-app-col">
-        <h4 class="footer-app-title">Приложение Туту</h4>
-        <div class="footer-app-body">
-          <div class="qr"><img src="assets/qr-code.png" alt=""></div>
-          <div class="stores">
-            <a href="#" aria-label="App Store"><img src="assets/store-apple.svg" alt=""></a>
-            <a href="#" aria-label="Google Play"><img src="assets/store-google.svg" alt=""></a>
-            <a href="#" aria-label="Huawei AppGallery"><img src="assets/store-huawei.svg" alt=""></a>
-            <a href="#" aria-label="RuStore"><img src="assets/store-rustore.svg" alt=""></a>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-col">
-        <h4>Компания</h4>
-        <a href="#">О нас</a>
-        <a href="#">Вакансии</a>
-        <a href="#">Контакты</a>
-        <a href="#">Правовая информация</a>
-        <a href="#">Политика конфиденциальности</a>
-      </div>
-
-      <div class="footer-col">
-        <h4>Путешественникам</h4>
-        <a href="#">Подарочные сертификаты</a>
-        <a href="#">Программа лояльности</a>
-        <a href="#">Путеводитель по странам</a>
-
-        <h4 class="footer-h4-extra">Партнёрам</h4>
-        <a href="#">Реклама на Туту</a>
-        <a href="#">Партнёрская программа</a>
-      </div>
-
-      <div class="footer-col">
-        <h4>Помощь</h4>
-        <a href="#">Справочная</a>
-        <a href="#">Обратная связь</a>
-
-        <h4 class="footer-h4-extra">Мы в социальных сетях</h4>
-        <div class="socials">
-          <a href="#" aria-label="Telegram"><img class="social" src="assets/social-telegram.svg" alt=""></a>
-          <a href="#" aria-label="VK"><img class="social" src="assets/social-vk.svg" alt=""></a>
-          <a href="#" aria-label="YouTube"><img class="social" src="assets/social-youtube.svg" alt=""></a>
-        </div>
-      </div>
-    </div>
-
-    <p class="legal">
-      * Изображения кафе, ресторанов, музеев и других развлечений размещены в информационных целях. Фото взяты с официальных сайтов заведений и площадок, находящихся в открытом доступе. Если у вас есть вопросы, пожалуйста, напишите нам in**@t***.ru<br>
-      Используется программный комплекс ООО «Глобус Медиа». При использовании материалов ссылка на tutu.ru обязательна.
-    </p>
-  </div>
-</footer>
-
-<script src="js/script.js?v=3"></script>
-</body>
-</html>
+    <div class="container hero__inner">
+      <h1 class="hero__title">Выгодные полёты<br>в обе стороны</h1>
