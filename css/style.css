@@ -186,7 +186,7 @@ input:focus { outline: none; }
 .lang__item.is-active { background: var(--white); color: var(--ink); font-weight: 600; }
 
 /* ---------- Первый экран ---------- */
-.hero { padding-bottom: 74px; }
+.hero { padding-bottom: 48px; }
 .head-wrap .hero__inner {
 	position: relative;
 	padding-top: 42px;           /* заголовок с y≈140 */
@@ -209,7 +209,7 @@ input:focus { outline: none; }
 .hero__title {
 	position: relative;
 	z-index: 2;
-	font-size: 72px;
+	font-size: 70px;
 	font-weight: 700;
 	line-height: 77px;
 	letter-spacing: -.02em;
@@ -250,16 +250,19 @@ input:focus { outline: none; }
 .pill__shield { width: 18px; height: 18px; flex: none; fill: currentColor; }
 .pill__stars { font-size: 18px; letter-spacing: 0; line-height: 1; }
 
-/* Карты оплаты 62×34, шаг 6, y 340 */
+/* Карты оплаты: высота 34, шаг 6, y 340.
+   У картинок свои скругления и прозрачные края (у HUMO — фигурный край),
+   поэтому никакого фона, обрезки и растягивания — только пропорциональный размер. */
 .paycards {
 	position: relative;
 	z-index: 2;
 	display: flex;
+	align-items: center;
 	gap: 6px;
 	margin-top: 17px;
 }
-.paycards li { width: 63px; height: 34px; border-radius: 6px; overflow: hidden; background: var(--white); }
-.paycards img { width: 100%; height: 100%; object-fit: cover; }
+.paycards li { flex: none; }
+.paycards img { width: auto; height: 34px; max-width: none; }
 
 /* ---------- Форма поиска: одна строка 1404×56, y 410 ----------
    Колонки: Откуда 276 | ⇄ 56 | Куда 276 | Когда 160 | Обратно 160 | Кто летит 276 | Кнопка 188
