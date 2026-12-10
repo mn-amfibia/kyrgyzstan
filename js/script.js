@@ -173,24 +173,289 @@ function formatDate(date) {
 	return `${date.getDate()} ${MONTHS[date.getMonth()]}, ${WEEKDAYS[date.getDay()]}`;
 }
 
-function initDateChips() {
-	const dateValue = document.querySelector('[data-date-value]');
-	const returnValue = document.querySelector('[data-return-value]');
+const MONTHS_FULL = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+const CAL_MONTHS_AHEAD = 12;   // насколько вперёд можно листать календарь
 
+const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const sameDay = (a, b) => a && b && a.getTime() === b.getTime();
+
+/* Общее состояние формы: даты и пассажиры */
+const searchState = {
+	depart: null,    // Date; пока null — в поле остаётся текст из макета
+	ret: null,       // Date или null
+	adults: 1,
+	children: [],    // возрасты детей
+	cabin: 'econom', // econom | business
+};
+
+/* Закрыть все выпадающие окна формы (кроме переданного) */
+const searchPopups = [];
+function closeSearchPopups(except) {
+	searchPopups.forEach((p) => { if (p !== except) p.close(); });
+}
+
+function setDepart(d) {
+	searchState.depart = d;
+	const el = document.querySelector('[data-date-value]');
+	if (el) el.textContent = formatDate(d);
+	// Обратная дата не может быть раньше даты вылета
+	if (searchState.ret && searchState.ret < d) setReturn(null);
+}
+
+function setReturn(d) {
+	searchState.ret = d;
+	const el = document.querySelector('[data-return-value]');
+	const field = document.querySelector('[data-role="return"]');
+	if (!el) return;
+	el.textContent = d ? formatDate(d) : 'Обратно';
+	el.classList.toggle('search__value--muted', !d);
+	if (field) field.classList.toggle('is-filled', !!d);
+}
+
+/* ---------------- Календарь для «Когда» и «Обратно» ---------------- */
+function createCalendar(field, kind) {
+	const pop = document.createElement('div');
+	pop.className = 'cal';
+	pop.hidden = true;
+	field.appendChild(pop);
+
+	let view; // первый день показанного месяца
+
+	const minDate = () => {
+		const today = startOfDay(new Date());
+		if (kind === 'return' && searchState.depart && searchState.depart > today) return searchState.depart;
+		return today;
+	};
+	const maxMonth = () => {
+		const t = new Date();
+		return new Date(t.getFullYear(), t.getMonth() + CAL_MONTHS_AHEAD, 1);
+	};
+
+	const render = () => {
+		const min = minDate();
+		const firstMonth = new Date(min.getFullYear(), min.getMonth(), 1);
+		const y = view.getFullYear();
+		const m = view.getMonth();
+		const shift = (new Date(y, m, 1).getDay() + 6) % 7;   // неделя с понедельника
+		const days = new Date(y, m + 1, 0).getDate();
+		const selected = kind === 'return' ? searchState.ret : searchState.depart;
+		const other = kind === 'return' ? searchState.depart : searchState.ret;
+
+		let cells = '';
+		for (let i = 0; i < shift; i++) cells += '<span class="cal__day cal__day--empty"></span>';
+		for (let d = 1; d <= days; d++) {
+			const date = new Date(y, m, d);
+			const cls = ['cal__day'];
+			if (date < min) cls.push('is-disabled');
+			if (sameDay(date, selected)) cls.push('is-selected');
+			else if (sameDay(date, other)) cls.push('is-other');
+			cells += `<button type="button" class="${cls.join(' ')}" data-day="${d}"${date < min ? ' disabled' : ''}>${d}</button>`;
+		}
+
+		pop.innerHTML = `
+			<div class="cal__head">
+				<button type="button" class="cal__nav" data-dir="-1" aria-label="Предыдущий месяц"${view <= firstMonth ? ' disabled' : ''}>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+				</button>
+				<span class="cal__title">${MONTHS_FULL[m]} ${y}</span>
+				<button type="button" class="cal__nav" data-dir="1" aria-label="Следующий месяц"${view >= maxMonth() ? ' disabled' : ''}>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+				</button>
+			</div>
+			<div class="cal__week"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
+			<div class="cal__grid">${cells}</div>`;
+	};
+
+	const api = {
+		field,
+		open() {
+			closeSearchPopups(api);
+			const sel = (kind === 'return' ? searchState.ret : searchState.depart) || minDate();
+			view = new Date(sel.getFullYear(), sel.getMonth(), 1);
+			render();
+			pop.hidden = false;
+			field.classList.add('is-open');
+		},
+		close() {
+			pop.hidden = true;
+			field.classList.remove('is-open');
+		},
+		get isOpen() { return !pop.hidden; },
+	};
+
+	pop.addEventListener('click', (e) => {
+		e.stopPropagation();
+		const nav = e.target.closest('.cal__nav');
+		if (nav && !nav.disabled) {
+			view = new Date(view.getFullYear(), view.getMonth() + Number(nav.dataset.dir), 1);
+			render();
+			return;
+		}
+		const day = e.target.closest('.cal__day[data-day]');
+		if (day && !day.disabled) {
+			const date = new Date(view.getFullYear(), view.getMonth(), Number(day.dataset.day));
+			if (kind === 'return') setReturn(date); else setDepart(date);
+			api.close();
+		}
+	});
+
+	field.addEventListener('click', () => { api.isOpen ? api.close() : api.open(); });
+
+	searchPopups.push(api);
+	return api;
+}
+
+/* ---------------- Окно «Кто летит» ---------------- */
+const PAX_MAX = 9;
+
+function plural(n, one, few, many) {
+	const n10 = n % 10, n100 = n % 100;
+	if (n10 === 1 && n100 !== 11) return one;
+	if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return few;
+	return many;
+}
+
+function createPax(field) {
+	const valueEl = field.querySelector('.search__value');
+	const pop = document.createElement('div');
+	pop.className = 'pax';
+	pop.hidden = true;
+	field.appendChild(pop);
+
+	const total = () => searchState.adults + searchState.children.length;
+
+	const updateLabel = () => {
+		const n = total();
+		const cabin = searchState.cabin === 'business' ? 'бизнес' : 'эконом';
+		valueEl.textContent = `${n} ${plural(n, 'пассажир', 'пассажира', 'пассажиров')}, ${cabin}`;
+	};
+
+	const ageOptions = (sel) => Array.from({ length: 12 }, (_, a) =>
+		`<option value="${a}"${a === sel ? ' selected' : ''}>${a} ${plural(a, 'год', 'года', 'лет')}</option>`).join('');
+
+	const render = () => {
+		const s = searchState;
+		const kids = s.children.map((age, i) => `
+			<div class="pax__age">
+				<span>Возраст ребёнка ${i + 1}</span>
+				<select class="pax__select" data-child="${i}" aria-label="Возраст ребёнка ${i + 1}">${ageOptions(age)}</select>
+			</div>`).join('');
+
+		pop.innerHTML = `
+			<div class="pax__row">
+				<div class="pax__text"><b>Взрослые</b><small>От 12 лет</small></div>
+				<div class="pax__stepper">
+					<button type="button" class="pax__btn" data-act="adults" data-d="-1" aria-label="Меньше взрослых"${s.adults <= 1 ? ' disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+					<span class="pax__count">${s.adults}</span>
+					<button type="button" class="pax__btn" data-act="adults" data-d="1" aria-label="Больше взрослых"${total() >= PAX_MAX ? ' disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+				</div>
+			</div>
+			<div class="pax__row">
+				<div class="pax__text"><b>Дети</b><small>До 12 лет</small></div>
+				<div class="pax__stepper">
+					<button type="button" class="pax__btn" data-act="children" data-d="-1" aria-label="Меньше детей"${s.children.length <= 0 ? ' disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+					<span class="pax__count">${s.children.length}</span>
+					<button type="button" class="pax__btn" data-act="children" data-d="1" aria-label="Больше детей"${total() >= PAX_MAX ? ' disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+				</div>
+			</div>
+			${kids ? `<div class="pax__ages">${kids}</div>` : ''}
+			<div class="pax__class">
+				<span class="pax__label">Класс обслуживания</span>
+				<div class="pax__seg" role="radiogroup" aria-label="Класс обслуживания">
+					<button type="button" role="radio" class="pax__seg-btn${s.cabin === 'econom' ? ' is-active' : ''}" data-cabin="econom" aria-checked="${s.cabin === 'econom'}">Эконом</button>
+					<button type="button" role="radio" class="pax__seg-btn${s.cabin === 'business' ? ' is-active' : ''}" data-cabin="business" aria-checked="${s.cabin === 'business'}">Бизнес</button>
+				</div>
+			</div>`;
+	};
+
+	const api = {
+		field,
+		open() {
+			closeSearchPopups(api);
+			render();
+			pop.hidden = false;
+			field.classList.add('is-open');
+		},
+		close() {
+			pop.hidden = true;
+			field.classList.remove('is-open');
+		},
+		get isOpen() { return !pop.hidden; },
+	};
+
+	pop.addEventListener('click', (e) => {
+		e.stopPropagation();
+		const btn = e.target.closest('.pax__btn');
+		if (btn && !btn.disabled) {
+			const d = Number(btn.dataset.d);
+			if (btn.dataset.act === 'adults') searchState.adults += d;
+			else if (d > 0) searchState.children.push(5);
+			else searchState.children.pop();
+			render();
+			updateLabel();
+			return;
+		}
+		const seg = e.target.closest('.pax__seg-btn');
+		if (seg) {
+			searchState.cabin = seg.dataset.cabin;
+			render();
+			updateLabel();
+		}
+	});
+
+	pop.addEventListener('change', (e) => {
+		const sel = e.target.closest('.pax__select');
+		if (sel) searchState.children[Number(sel.dataset.child)] = Number(sel.value);
+	});
+
+	field.addEventListener('click', () => { api.isOpen ? api.close() : api.open(); });
+
+	searchPopups.push(api);
+	return api;
+}
+
+function initDatesAndPax() {
+	const form = document.getElementById('search');
+	if (!form) return;
+
+	const dateField = form.querySelector('[data-role="date"]');
+	const returnField = form.querySelector('[data-role="return"]');
+	const paxField = form.querySelector('[data-role="pax"]');
+
+	if (dateField) createCalendar(dateField, 'date');
+
+	// Дата из макета («15 дек, вс») — считаем её выбранной, чтобы календарь её подсветил
+	const startText = document.querySelector('[data-date-value]');
+	const m = startText && startText.textContent.match(/^(\d{1,2})\s+([а-я]+)/);
+	if (m && MONTHS.includes(m[2])) {
+		const today = startOfDay(new Date());
+		let d = new Date(today.getFullYear(), MONTHS.indexOf(m[2]), Number(m[1]));
+		if (d < today) d = new Date(today.getFullYear() + 1, d.getMonth(), d.getDate());
+		setDepart(d);
+	}
+	if (returnField) createCalendar(returnField, 'return');
+	if (paxField) createPax(paxField);
+
+	// Быстрые даты под формой
 	document.querySelectorAll('.chip').forEach((chip) => {
 		chip.addEventListener('click', () => {
-			const offset = Number(chip.dataset.offset) || 0;
-			const d = new Date();
-			d.setDate(d.getDate() + offset);
-
-			if (chip.dataset.chip === 'date' && dateValue) {
-				dateValue.textContent = formatDate(d);
+			const d = startOfDay(new Date());
+			d.setDate(d.getDate() + (Number(chip.dataset.offset) || 0));
+			if (chip.dataset.chip === 'date') setDepart(d);
+			if (chip.dataset.chip === 'return') {
+				if (searchState.depart && d < searchState.depart) return;
+				setReturn(d);
 			}
-			if (chip.dataset.chip === 'return' && returnValue) {
-				returnValue.textContent = formatDate(d);
-				returnValue.classList.remove('search__value--muted');
-			}
+			closeSearchPopups();
 		});
+	});
+
+	// Клик мимо формы закрывает окна; Esc тоже
+	document.addEventListener('mousedown', (e) => {
+		searchPopups.forEach((p) => { if (p.isOpen && !p.field.contains(e.target)) p.close(); });
+	});
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape') closeSearchPopups();
 	});
 }
 
@@ -353,9 +618,15 @@ function initSearch() {
 		});
 
 		input.addEventListener('focus', () => {
+			closeSearchPopups();
 			typed = false;
 			input.select();
 			render();
+		});
+
+		// Повторный клик по уже активному полю снова открывает список
+		input.addEventListener('click', () => {
+			if (list.hidden) render();
 		});
 
 		input.addEventListener('input', () => {
@@ -448,7 +719,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	initCarousel();
 	initPromoCopy();
 	initSwap();
-	initDateChips();
+	initDatesAndPax();
 	initSearch();
 	initLang();
 	initFaq();
