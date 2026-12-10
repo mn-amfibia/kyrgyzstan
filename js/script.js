@@ -4,63 +4,30 @@
    модулем через calendar.tutu.ru, когда будет доступ к ручкам.
    ========================================================================= */
 
-/* ---------------- Данные по направлениям ----------------
-   departure / arrival — авиа-id Туту для будущего запроса цен
-   через calendar.tutu.ru/v2/min_price_calendar
-   (проставить реальные id после заполнения таблицы направлений)
---------------------------------------------------------- */
+/* ---------------- Популярные направления ----------------
+   Порядок и фото — как в макете (10 карточек, видно 5).
+   to: 'ru' — плашка «В Россию», 'kg' — «В Кыргызстан».
+   Ссылка ведёт в выдачу Туту по направлению. Цены пока не показываем —
+   «Уточнить цену»; живые цены подключим через calendar.tutu.ru. */
 const ROUTES = [
-	{
-		name: 'Бишкек → Москва',
-		country: 'Россия',
-		photo: 'assets/route-moscow.jpg',
-		price: 41715, oldPrice: 50509, discount: 20,
-		url: 'https://avia.tutu.ru/f/Bishkek/Moskva/',
-		departure: null, arrival: null,
-	},
-	{
-		name: 'Ош → Москва',
-		country: 'Россия',
-		photo: 'assets/route-moscow-2.jpg',
-		price: 43200, oldPrice: 52000, discount: 17,
-		url: 'https://avia.tutu.ru/f/Osh/Moskva/',
-		departure: null, arrival: null,
-	},
-	{
-		name: 'Бишкек → Санкт-Петербург',
-		country: 'Россия',
-		photo: 'assets/route-spb.jpg',
-		price: 44900, oldPrice: 53500, discount: 16,
-		url: 'https://avia.tutu.ru/f/Bishkek/Sankt-peterburg/',
-		departure: null, arrival: null,
-	},
-	{
-		name: 'Ош → Санкт-Петербург',
-		country: 'Россия',
-		photo: 'assets/route-spb-2.jpg',
-		price: 46200, oldPrice: 55000, discount: 16,
-		url: 'https://avia.tutu.ru/f/Osh/Sankt-peterburg/',
-		departure: null, arrival: null,
-	},
-	{
-		name: 'Бишкек → Казань',
-		country: 'Россия',
-		photo: 'assets/route-kazan.jpg',
-		price: 39900, oldPrice: 47000, discount: 15,
-		url: 'https://avia.tutu.ru/f/Bishkek/Kazan/',
-		departure: null, arrival: null,
-	},
-	{
-		name: 'Бишкек → Новосибирск',
-		country: 'Россия',
-		photo: 'assets/route-novosibirsk.jpg',
-		price: 36400, oldPrice: 42900, discount: 15,
-		url: 'https://avia.tutu.ru/f/Bishkek/Novosibirsk/',
-		departure: null, arrival: null,
-	},
+	{ from: 'Ош',           to: 'Москва',          dir: 'ru', photo: 'route-moscow.jpg',       url: 'Osh/Moskva' },
+	{ from: 'Москва',       to: 'Бишкек',          dir: 'kg', photo: 'route-bishkek.jpg',      url: 'Moskva/Bishkek' },
+	{ from: 'Ош',           to: 'Санкт-Петербург', dir: 'ru', photo: 'route-spb.jpg',          url: 'Osh/Sankt-peterburg' },
+	{ from: 'Ош',           to: 'Екатеринбург',    dir: 'ru', photo: 'route-ekaterinburg.jpg', url: 'Osh/Ekaterinburg' },
+	{ from: 'Благовещенск', to: 'Ош',              dir: 'kg', photo: 'route-osh.jpg',          url: 'Blagoveshcensk/Osh' },
+	{ from: 'Новосибирск',  to: 'Бишкек',          dir: 'kg', photo: 'route-bishkek.jpg',      url: 'Novosibirsk/Bishkek' },
+	{ from: 'Бишкек',       to: 'Санкт-Петербург', dir: 'ru', photo: 'route-spb-bridges.jpg',  url: 'Bishkek/Sankt-peterburg' },
+	{ from: 'Красноярск',   to: 'Ош',              dir: 'kg', photo: 'route-osh.jpg',          url: 'Krasnoyarsk/Osh' },
+	{ from: 'Екатеринбург', to: 'Бишкек',          dir: 'kg', photo: 'route-bishkek.jpg',      url: 'Ekaterinburg/Bishkek' },
+	{ from: 'Новосибирск',  to: 'Ош',              dir: 'kg', photo: 'route-osh.jpg',          url: 'Novosibirsk/Osh' },
 ];
 
-const RUB = new Intl.NumberFormat('ru-RU');
+const DIR_LABEL = { ru: 'В Россию', kg: 'В Кыргызстан' };
+const FLAG = {
+	// флажки 16×12 со скруглением, как в макете
+	ru: '<svg class="route__flag-ico" viewBox="0 0 16 12" aria-hidden="true"><rect width="16" height="12" rx="2" fill="#1A47B8"/><path d="M2 0h12a2 2 0 0 1 2 2v2H0V2a2 2 0 0 1 2-2Z" fill="#fff"/><path d="M0 8h16v2a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V8Z" fill="#F93939"/></svg>',
+	kg: '<svg class="route__flag-ico" viewBox="0 0 16 12" aria-hidden="true"><rect width="16" height="12" rx="2" fill="#F93939"/><g fill="#FFDA2C"><circle cx="8" cy="6" r="3.3"/></g><circle cx="8" cy="6" r="2" fill="#F93939"/><circle cx="8" cy="6" r="1.6" fill="#FFDA2C"/><path d="M6.5 6h3M8 4.5v3M7 5l2 2M9 5 7 7" stroke="#F93939" stroke-width=".4"/></svg>',
+};
 
 /* ---------------- Рендер карточек направлений ---------------- */
 function renderRoutes() {
@@ -68,51 +35,94 @@ function renderRoutes() {
 	if (!row) return;
 
 	row.innerHTML = ROUTES.map((r) => `
-		<a class="route" href="${r.url}" target="_blank" rel="noopener">
+		<a class="route" href="https://avia.tutu.ru/f/${r.url}/" target="_blank" rel="noopener" draggable="false">
 			<div class="route__media">
-				<span class="route__flag"><img src="assets/flag-ru.svg" alt="">${r.country}</span>
-				<img src="${r.photo}" alt="" loading="lazy" aria-hidden="true">
+				<img src="assets/${r.photo}" alt="" loading="lazy" draggable="false">
+				<span class="route__flag">${FLAG[r.dir]}${DIR_LABEL[r.dir]}</span>
 			</div>
-			<div class="route__body">
-				<h3 class="route__name">${r.name}</h3>
-				<div class="route__price">
-					<span class="route__now">от ${RUB.format(r.price)}&nbsp;₽</span>
-					<span class="route__badge">-${r.discount}%</span>
-					<span class="route__old">${RUB.format(r.oldPrice)}&nbsp;₽</span>
-				</div>
-			</div>
+			<h3 class="route__name">${r.from}&nbsp;→<br>${r.to}</h3>
+			<span class="route__price">Уточнить цену</span>
 		</a>
 	`).join('');
 }
 
-/* ---------------- Стрелки карусели ---------------- */
+/* ---------------- Карусель: стрелки + перетаскивание ----------------
+   Стрелка сдвигает на одну карточку (шаг 271px). Левая стрелка появляется,
+   когда карусель сдвинута; правая прячется в конце.
+   Мышью можно тянуть ленту (как на tutu.ru); после отпускания лента
+   доезжает до ближайшей карточки. На тачпаде и телефоне — обычный свайп. */
 function initCarousel() {
+	const view = document.querySelector('.carousel__viewport');
 	const row = document.getElementById('routes-row');
 	const navs = document.querySelectorAll('.carousel__nav');
-	if (!row || !navs.length) return;
+	if (!view || !row || !navs.length) return;
 
 	const step = () => {
 		const card = row.querySelector('.route');
-		if (!card) return row.clientWidth * 0.8;
-		const gap = parseFloat(getComputedStyle(row).columnGap) || 14;
-		return (card.offsetWidth + gap) * 2;
+		if (!card) return view.clientWidth;
+		const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+		return card.offsetWidth + gap;
 	};
+	const maxScroll = () => view.scrollWidth - view.clientWidth;
 
 	const update = () => {
-		const max = row.scrollWidth - row.clientWidth - 2;
+		const x = view.scrollLeft;
 		navs.forEach((btn) => {
-			const dir = Number(btn.dataset.dir);
-			btn.disabled = dir < 0 ? row.scrollLeft <= 2 : row.scrollLeft >= max;
+			btn.disabled = Number(btn.dataset.dir) < 0 ? x <= 2 : x >= maxScroll() - 2;
 		});
+	};
+
+	const snapTo = (index) => {
+		const s = step();
+		const target = Math.max(0, Math.min(maxScroll(), Math.round(index) * s));
+		view.scrollTo({ left: target, behavior: 'smooth' });
 	};
 
 	navs.forEach((btn) => {
 		btn.addEventListener('click', () => {
-			row.scrollBy({ left: Number(btn.dataset.dir) * step(), behavior: 'smooth' });
+			snapTo(Math.round(view.scrollLeft / step()) + Number(btn.dataset.dir));
 		});
 	});
 
-	row.addEventListener('scroll', update, { passive: true });
+	/* Перетаскивание мышью */
+	let down = false, dragged = false, startX = 0, startScroll = 0, lastX = 0, lastT = 0, speed = 0;
+	view.addEventListener('pointerdown', (e) => {
+		if (e.pointerType !== 'mouse' || e.button !== 0) return;
+		down = true; dragged = false;
+		startX = lastX = e.clientX; lastT = performance.now(); speed = 0;
+		startScroll = view.scrollLeft;
+	});
+	window.addEventListener('pointermove', (e) => {
+		if (!down) return;
+		const dx = e.clientX - startX;
+		if (!dragged && Math.abs(dx) > 5) {
+			dragged = true;
+			view.classList.add('is-dragging');
+			view.setPointerCapture?.(e.pointerId);
+		}
+		if (!dragged) return;
+		const now = performance.now();
+		speed = (e.clientX - lastX) / Math.max(1, now - lastT);   // px/мс
+		lastX = e.clientX; lastT = now;
+		view.scrollLeft = startScroll - dx;
+	});
+	const end = () => {
+		if (!down) return;
+		down = false;
+		if (!dragged) return;
+		view.classList.remove('is-dragging');
+		// инерция: быстрый рывок докручивает до следующей карточки
+		const fling = -speed * 180;
+		snapTo((view.scrollLeft + fling) / step());
+	};
+	window.addEventListener('pointerup', end);
+	window.addEventListener('pointercancel', end);
+	// после перетаскивания клик по карточке не должен открывать ссылку
+	view.addEventListener('click', (e) => {
+		if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
+	}, true);
+
+	view.addEventListener('scroll', update, { passive: true });
 	window.addEventListener('resize', update);
 	update();
 }
