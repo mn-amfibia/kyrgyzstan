@@ -139,15 +139,18 @@ input:focus { outline: none; }
 	margin-top: 5px;
 }
 .logo { width: auto; height: 46px; flex: none; }   /* у svg есть поля: видимая часть 126px */
+/* Плашка «Авиабилеты» 107×32: параллелограмм с сильным наклоном (~14°)
+   и мягко скруглёнными углами, полупрозрачный белый, текст 15px белый */
 .logo-badge {
 	position: relative;
 	z-index: 0;
 	display: flex;
 	align-items: center;
 	height: 32px;
-	padding: 0 12px;
-	color: rgba(255,255,255,.9);
-	font-size: 14px;
+	margin-left: -2px;
+	padding: 0 13px;
+	color: var(--white);
+	font-size: 15px;
 	font-weight: 400;
 	line-height: 1;
 	white-space: nowrap;
@@ -157,12 +160,12 @@ input:focus { outline: none; }
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	border-radius: 6px;
-	background: rgba(255,255,255,.2);
-	transform: skewX(-8deg);
+	border-radius: 8px;
+	background: rgba(255,255,255,.24);
+	transform: skewX(-14deg);
 }
 
-/* Переключатель языка 139×40 (y 12), активная плашка 44×24 */
+/* Переключатель языка 139×40 r 11, активная плашка 44×26 r 8, текст 16px */
 .lang {
 	display: flex;
 	align-items: center;
@@ -170,7 +173,7 @@ input:focus { outline: none; }
 	width: 139px;
 	height: 40px;
 	padding: 0 22px 0 16px;
-	border-radius: 10px;
+	border-radius: 11px;
 	background: rgba(255,255,255,.2);
 }
 .lang__item {
@@ -178,14 +181,16 @@ input:focus { outline: none; }
 	align-items: center;
 	justify-content: center;
 	width: 44px;
-	height: 24px;
-	border-radius: 6px;
+	height: 26px;
+	border-radius: 8px;
 	color: rgba(255,255,255,.9);
-	font-size: 14px;
-	font-weight: 500;
+	font-size: 16px;
+	font-weight: 600;
 	line-height: 1;
+	transition: background .15s ease, color .15s ease;
 }
-.lang__item.is-active { background: var(--white); color: var(--ink); font-weight: 600; }
+.lang__item:not(.is-active):hover { color: var(--white); }
+.lang__item.is-active { background: var(--white); color: var(--ink); }
 
 /* ---------- Первый экран ---------- */
 .hero { padding-bottom: 72px; }   /* 40 видимых + 32 под скруглением белого листа */
