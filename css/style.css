@@ -186,7 +186,7 @@ input:focus { outline: none; }
 .lang__item.is-active { background: var(--white); color: var(--ink); font-weight: 600; }
 
 /* ---------- Первый экран ---------- */
-.hero { padding-bottom: 48px; }
+.hero { padding-bottom: 72px; }   /* 40 видимых + 32 под скруглением белого листа */
 .head-wrap .hero__inner {
 	position: relative;
 	padding-top: 42px;           /* заголовок с y≈140 */
@@ -212,7 +212,7 @@ input:focus { outline: none; }
 	font-size: 70px;
 	font-weight: 700;
 	line-height: 77px;
-	letter-spacing: -.02em;
+	letter-spacing: 0;
 	color: var(--white);
 }
 
@@ -232,7 +232,7 @@ input:focus { outline: none; }
 	gap: 8px;
 	height: 36px;
 	padding: 0 16px;
-	font-size: 16px;
+	font-size: 17px;
 	font-weight: 400;
 	line-height: 1;
 	color: rgba(255,255,255,.95);
@@ -245,7 +245,7 @@ input:focus { outline: none; }
 	z-index: -1;
 	border-radius: 8px;
 	background: rgba(255,255,255,.2);
-	transform: skewX(-8deg);
+	transform: skewX(-12deg);
 }
 .pill__shield { width: 18px; height: 18px; flex: none; fill: currentColor; }
 .pill__stars { font-size: 18px; letter-spacing: 0; line-height: 1; }
@@ -392,64 +392,83 @@ input:focus { outline: none; }
 .hotels-toggle input:checked + i::after { transform: translateX(16px); }
 
 /* =========================================================================
-   ПРОМОКОД
+   БЕЛАЯ ПОДЛОЖКА КОНТЕНТА
+   Белый лист со скруглёнными верхними углами (r 32) наезжает на фиолетовый
+   фон: на макете белое начинается с y 546, фиолетовый виден в углах до y 578.
    ========================================================================= */
-.section--promo { padding-top: 24px; }
+main {
+	position: relative;
+	z-index: 2;
+	margin-top: -32px;
+	background: var(--white);
+	border-radius: 32px 32px 0 0;
+}
+
+/* Статичная десктоп-версия блоков «Промокод» и «Контролируйте поездку»,
+   снята 1:1 с макета 1920 (файл 1922.png). Сетка 1404px (x 258…1662). */
+.section--promo .container,
+.section--control .container {
+	width: 1404px;
+	max-width: none;
+	padding: 0;
+}
+
+/* =========================================================================
+   ПРОМОКОД — плашка 1404×158, y 582…740 (36px от края белого листа)
+   ========================================================================= */
+.section.section--promo { padding-top: 36px; }
 
 .promo {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) 42%;
-	align-items: stretch;
+	display: flex;
+	height: 158px;
 	background: var(--surface);
-	border-radius: var(--r-lg);
+	border-radius: 24px;
 	overflow: hidden;
-	min-height: 124px;
 }
 .promo__body {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	gap: 4px;
-	padding: 14px 10px 14px 14px;
+	flex: 1 1 auto;
 	min-width: 0;
+	padding: 17px 0 0 54px;       /* текст с x 312 */
 }
 .promo__title {
-	font-size: 17px;
+	font-size: 30px;
 	font-weight: 600;
-	line-height: 1.2;
+	line-height: 36px;
 	letter-spacing: -.01em;
 	color: var(--ink);
 }
 .promo__sub {
-	font-size: 12px;
-	line-height: 1.35;
-	color: var(--ink-muted);
+	margin-top: 7px;
+	font-size: 20px;
+	line-height: 26px;
+	color: var(--ink);
 }
 .promo__row {
 	display: flex;
 	align-items: center;
-	gap: 8px;
-	margin-top: 6px;
-	flex-wrap: wrap;
+	gap: 16px;
+	margin-top: 16px;
 }
+/* Кнопка 160×36, x 312…471 */
 .promo__code {
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
-	height: 40px;
-	padding: 0 14px;
-	border-radius: var(--r-btn);
+	justify-content: center;
+	gap: 6px;
+	width: 160px;
+	height: 36px;
+	border-radius: 8px;
 	background: var(--purple-deep);
 	color: var(--white);
-	font-size: 15px;
-	font-weight: 700;
-	letter-spacing: .04em;
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 1;
 	transition: filter .18s ease, transform .18s ease;
 }
 .promo__code:hover { filter: brightness(1.08); }
 .promo__code:active { transform: translateY(1px); }
 .promo__ico {
-	width: 20px; height: 20px; flex: none;
+	width: 18px; height: 18px; flex: none;
 	fill: none; stroke: currentColor; stroke-width: 2;
 	stroke-linecap: round; stroke-linejoin: round;
 }
@@ -458,56 +477,70 @@ input:focus { outline: none; }
 .promo__code.is-copied .promo__ico--done { display: block; }
 
 .promo__expiry {
-	font-size: 11px;
-	line-height: 1.3;
-	color: var(--ink-muted);
+	font-size: 16px;
+	line-height: 16px;
+	color: #696D8A;
 }
 
+/* Баннер 718×158 (картинка 2872×632, тот же масштаб), x 944…1662 */
 .promo__photo {
-	width: 100%;
-	height: 100%;
-	min-height: 124px;
+	flex: none;
+	width: 718px;
+	height: 158px;
+	max-width: none;
+	border-radius: 24px;
 	object-fit: cover;
-	object-position: center;
-	border-radius: 18px;
-	background: #D9D9E6;
 }
 
 /* =========================================================================
    КОНТРОЛИРУЙТЕ ВАШУ ПОЕЗДКУ
+   Заголовок 48px (y 802…846), карточки 435×207, шаг 484, y 869…1076
    ========================================================================= */
+.section.section--control { padding-top: 54px; }
+.section--control .section__title {
+	font-size: 48px;
+	font-weight: 700;
+	line-height: 56px;
+	letter-spacing: -.01em;
+	margin: -3px 0 20px;
+}
+
 .control {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: 12px;
+	grid-template-columns: repeat(3, 435px);
+	justify-content: space-between;
 }
 .control__card {
 	position: relative;
-	padding: 16px 20px 44px;
-	border-radius: var(--r-lg);
+	height: 209px;
+	padding: 25px 24px 0;
+	border-radius: 24px;
 	background: var(--surface);
 	overflow: hidden;
 }
 .control__card h3 {
-	font-size: 16px;
-	font-weight: 600;
-	line-height: 1.25;
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 30px;
 	color: var(--ink);
-	margin-bottom: 6px;
+	margin-bottom: 2px;
 }
 .control__card p {
-	font-size: 13px;
-	line-height: 1.45;
-	color: var(--ink-muted);
-	max-width: 42ch;
+	font-size: 16px;
+	line-height: 20px;
+	color: #696D8A;
 }
 .control__num {
 	position: absolute;
-	right: 18px;
-	bottom: 12px;
-	width: 26px;
+	right: 24px;
+	bottom: 10px;
+	width: 70px;
 	height: auto;
 }
+/* Переносы строк как в макете */
+.control__card:nth-child(2) p { max-width: 372px; }
+.control__card:nth-child(3) p { max-width: 360px; }
+.control__card:nth-child(3) .control__num { bottom: 16px; }
 
 /* =========================================================================
    ПОПУЛЯРНЫЕ НАПРАВЛЕНИЯ (фиолетовая панель)
@@ -965,7 +998,6 @@ input:focus { outline: none; }
    ========================================================================= */
 @media (min-width: 576px) {
 	.route { flex-basis: 46%; }
-	.promo__expiry br { display: none; }
 }
 
 /* =========================================================================
@@ -976,19 +1008,6 @@ input:focus { outline: none; }
 
 	.section { padding-top: 48px; }
 	.section__title { font-size: 34px; margin-bottom: 20px; }
-
-	.promo { grid-template-columns: minmax(0, 1fr) 44%; min-height: 148px; }
-	.promo__body { padding: 18px 16px 18px 24px; gap: 5px; }
-	.promo__title { font-size: 22px; }
-	.promo__sub { font-size: 14px; }
-	.promo__expiry { font-size: 12px; }
-	.promo__photo { min-height: 148px; border-radius: 20px var(--r-lg) var(--r-lg) 20px; }
-
-	.control { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-	.control__card { padding: 18px 22px 52px; min-height: 180px; }
-	.control__card h3 { font-size: 17px; }
-	.control__card p { font-size: 13.5px; }
-	.control__num { width: 30px; right: 22px; bottom: 14px; }
 
 	.stage { padding: 24px 20px 20px; }
 	.stage__title { font-size: 26px; }
@@ -1056,21 +1075,6 @@ input:focus { outline: none; }
 	.section { padding-top: 64px; }
 	.section__title { font-size: 44px; margin-bottom: 24px; }
 
-
-	.promo { min-height: 158px; }
-	.promo__body { padding: 20px 20px 20px 34px; }
-	.promo__title { font-size: 24px; }
-	.promo__sub { font-size: 15px; }
-	.promo__row { gap: 12px; margin-top: 8px; }
-	.promo__code { height: 44px; font-size: 16px; padding: 0 16px; }
-	.promo__expiry { font-size: 12px; }
-	.promo__photo { min-height: 158px; }
-
-	.control { gap: 20px; }
-	.control__card { padding: 20px 24px 60px; min-height: 200px; border-radius: var(--r-lg); }
-	.control__card h3 { font-size: 18px; margin-bottom: 8px; }
-	.control__card p { font-size: 14px; }
-	.control__num { width: 34px; right: 24px; bottom: 16px; }
 
 	.stage { padding: 28px 24px 24px; }
 	.stage__title { font-size: 30px; }
