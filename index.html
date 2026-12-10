@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 
 <link rel="preconnect" href="https://cdn1.tu-tu.ru" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20">
+<link rel="stylesheet" href="css/style.css?v=22">
 </head>
 <body>
 
@@ -111,12 +111,6 @@
           <button type="button" class="chip" data-chip="return" data-offset="1">Завтра</button>
           <button type="button" class="chip" data-chip="return" data-offset="2">Послезавтра</button>
         </div>
-
-        <label class="hotels-toggle">
-          <span>Искать отели в новой вкладке</span>
-          <input type="checkbox" checked>
-          <i aria-hidden="true"></i>
-        </label>
       </div>
     </div>
   </section>
@@ -142,7 +136,8 @@
         </div>
       </div>
 
-      <img class="promo__photo" src="assets/banner-discount.png" alt="" aria-hidden="true">
+      <!-- Картинка меняется при переключении языка: data-src-ky -->
+      <img class="promo__photo" src="assets/promo-photo-ru.jpg" data-src-ky="assets/promo-photo-kg.jpg" alt="" aria-hidden="true">
     </div>
   </div>
 </section>
@@ -181,11 +176,6 @@
       <div class="stage__head">
         <h2 class="stage__title">Популярные направления</h2>
         <p class="stage__sub">Куда летают чаще всего</p>
-
-        <a class="see-all" href="https://avia.tutu.ru/" target="_blank" rel="noopener">
-          Все направления
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>
-        </a>
       </div>
 
       <div class="carousel">
@@ -212,7 +202,7 @@
       <img class="fly__bg" src="assets/banner-plane-window.png" alt="" aria-hidden="true">
       <h2 class="fly__title">
         <!-- «ЛЕТИМ» и плашка «в Россию» — одна картинка -->
-        <img class="fly__label" src="assets/label-v-rossiyu.png" alt="Летим в Россию">
+        <img class="fly__label" src="assets/label-v-rossiyu.png" data-src-ky="assets/label-letim-kg.png" alt="Летим в Россию">
       </h2>
       <p class="fly__sub">Выгодные авиабилеты<br>для жителей Кыргызстана</p>
       <a class="fly__cta" href="#search">Выбрать билет</a>
@@ -353,6 +343,6 @@
 </footer>
 
 <script src="js/script.js?v=10"></script>
-<script src="js/i18n.js?v=2"></script>
+<script src="js/i18n.js?v=3"></script>
 </body>
 </html>
