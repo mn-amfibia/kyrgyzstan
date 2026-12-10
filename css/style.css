@@ -1083,66 +1083,95 @@ main {
 .bento__cell--support .bento__img { left: 452px; top: 14px; width: 410px; height: 212px; }
 
 /* =========================================================================
-   FAQ
+   FAQ «Отвечаем на важные вопросы» — статичная версия 1920, снята с макета.
+   Карточки 1404×82, шаг 94 (зазор 12), r 21. Вопрос 22px, ответ 17/22.
+   Ответ ограничен 900px — переносы как в макете.
    ========================================================================= */
-.faq { display: grid; gap: 8px; }
-.faq__item {
-	padding: 0 16px;
-	border-radius: var(--r-card);
-	background: var(--surface);
-	transition: background .15s ease;
+.section--faq .container {
+	width: 1404px;
+	max-width: none;
+	padding: 0;
 }
-.faq__item[open] { background: var(--surface-2); }
+.section--faq .section__title {
+	font-size: 48px;
+	font-weight: 700;
+	line-height: 56px;
+	letter-spacing: -.01em;
+	margin: 0 0 22px;
+}
+
+.faq { display: grid; gap: 12px; }
+.faq__item {
+	border-radius: 21px;
+	background: #F0F0F5;
+}
 .faq__item summary {
 	list-style: none;
 	cursor: pointer;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 14px;
-	min-height: 56px;
-	padding: 14px 0;
-	font-size: 15px;
-	font-weight: 600;
-	line-height: 1.35;
+	gap: 24px;
+	height: 82px;
+	padding: 0 21px 0 20px;
+	font-size: 22px;
+	font-weight: 500;
+	line-height: 26px;
 	color: var(--ink);
+	user-select: none;
 }
 .faq__item summary::-webkit-details-marker { display: none; }
 .faq__chev {
 	flex: none;
-	width: 10px; height: 10px;
-	margin: 0 2px 4px 0;
-	border-right: 2.2px solid var(--purple-deep);
-	border-bottom: 2.2px solid var(--purple-deep);
-	border-radius: 0 0 2px 0;
-	transform: rotate(45deg);
-	transition: transform .18s ease, margin .18s ease;
+	width: 20px;
+	height: 12px;
+	fill: none;
+	stroke: var(--ink);
+	stroke-width: 2.4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: transform .18s ease;
 }
-.faq__item[open] .faq__chev { transform: rotate(-135deg); margin: 4px 2px 0 0; }
+.faq__item[open] .faq__chev { transform: rotate(180deg); }
 .faq__item > p {
-	margin: 0 0 16px;
-	font-size: 13.5px;
-	line-height: 1.6;
-	color: var(--ink-muted);
-	max-width: 92ch;
+	max-width: 900px;
+	margin: -1px 20px 0;
+	padding-bottom: 42px;
+	font-size: 17px;
+	font-weight: 400;
+	line-height: 22px;
+	color: var(--ink);
 }
-.faq__link { color: var(--purple-deep); }
-.faq__link:hover { text-decoration: underline; }
+/* «чат поддержки» — подчёркнутая ссылка */
+.faq__link {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+.faq__link:hover { color: var(--purple-deep); }
 
+/* Примечание: 17/19, серо-синий, на всю ширину 1404 */
 .disclaimer {
-	margin-top: 20px;
-	font-size: 11px;
-	line-height: 1.5;
-	color: #9A9DB4;
-	max-width: 110ch;
+	margin-top: 34px;
+	font-size: 17px;
+	font-weight: 400;
+	line-height: 19px;
+	color: #6B6F8F;
 }
-.disclaimer a { color: var(--purple-deep); }
+.disclaimer a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 2px;
+}
+.disclaimer a:hover { color: var(--purple-deep); }
 
 /* =========================================================================
    ПОДВАЛ
    ========================================================================= */
 .footer {
-	margin-top: 40px;
+	margin-top: 56px;   /* 56px от примечания FAQ, как между остальными блоками */
 	padding: 28px 0 28px;
 	border-radius: 28px 28px 0 0;
 	background: var(--purple);
@@ -1247,11 +1276,7 @@ main {
 	.carousel__row { gap: 12px; margin-inline: -20px; padding-inline: 20px; }
 	.route { flex-basis: 31%; }
 
-	.faq__item { padding-inline: 20px; }
-	.faq__item summary { font-size: 16px; min-height: 60px; }
-	.faq__item > p { font-size: 14px; }
-
-	.footer { margin-top: 48px; padding: 32px 0 32px; border-radius: 40px 40px 0 0; }
+	.footer { padding: 32px 0 32px; border-radius: 40px 40px 0 0; }
 	.footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
 	.footer__logo { height: 32px; }
 }
@@ -1287,9 +1312,6 @@ main {
 	.carousel__nav--next { right: -12px; }
 	.route__name { font-size: 18px; }
 	.route__now { font-size: 19px; }
-
-	.faq__item { padding-inline: 24px; }
-	.faq__item summary { font-size: 16.5px; }
 
 	.footer { padding: 36px 0 32px; }
 	.footer__grid { grid-template-columns: max(32%, 360px) 1fr 1.2fr 1fr; gap: 30px 24px; }
