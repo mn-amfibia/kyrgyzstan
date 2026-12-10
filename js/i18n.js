@@ -321,10 +321,24 @@
 		busy = false;
 	});
 
+	/* Картинки с текстом: у <img> есть data-src-ky — кыргызская версия */
+	function doImages() {
+		document.querySelectorAll('img[data-src-ky]').forEach((img) => {
+			if (!img.dataset.srcRu) img.dataset.srcRu = img.getAttribute('src');
+			const want = lang === 'ky' ? img.dataset.srcKy : img.dataset.srcRu;
+			if (img.getAttribute('src') !== want) img.setAttribute('src', want);
+		});
+	}
+	// заранее подгружаем кыргызские картинки, чтобы при переключении не мигало
+	function preloadKy() {
+		document.querySelectorAll('img[data-src-ky]').forEach((img) => { new Image().src = img.dataset.srcKy; });
+	}
+
 	function setLang(next, save) {
 		lang = next === 'ky' ? 'ky' : 'ru';
 		busy = true;
 		document.documentElement.lang = lang;
+		doImages();
 		walk(document.body);
 		doHead();
 		observer.takeRecords();
@@ -345,6 +359,7 @@
 	}
 
 	document.addEventListener('DOMContentLoaded', () => {
+		setTimeout(preloadKy, 1500);
 		observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
 
 		document.querySelectorAll('.lang__item').forEach((item) => {
