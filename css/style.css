@@ -702,7 +702,8 @@ main {
 	color: #696D8A;
 }
 
-/* Баннер 718×158 (картинка 2872×632, тот же масштаб), x 944…1662 */
+/* Баннер 718×158, x 944…1662. Скругление 24px со всех сторон,
+   как у самой плашки промокода (RU и KG — разные картинки) */
 .promo__photo {
 	flex: none;
 	width: 718px;
@@ -884,7 +885,8 @@ main {
 }
 .carousel__nav--prev { left: -18px; }
 .carousel__nav--next { right: -18px; }
-.carousel__nav:hover { background: #EEEDFB; }
+.carousel__nav:hover,
+.carousel__nav:active { background: #CBBAFE; }
 .carousel__nav:disabled { opacity: 0; pointer-events: none; }
 
 /* ====== Карточка направления 255×306 ====== */
@@ -990,6 +992,9 @@ main {
    видимая часть x 47…410, y 74…200 */
 .fly__title { position: absolute; left: 42px; top: 38px; margin: 0; }
 .fly__label { width: 424px; height: auto; max-width: none; }
+/* Кыргызская версия «Россияга учабыз»: картинка без полей, 384×136 */
+html[lang="ky"] .fly__title { left: 38px; top: 71px; }
+html[lang="ky"] .fly__label { width: 384px; }
 
 .fly__sub {
 	position: absolute;
