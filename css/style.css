@@ -711,13 +711,14 @@ main {
    КОНТРОЛИРУЙТЕ ВАШУ ПОЕЗДКУ
    Заголовок 48px (y 802…846), карточки 435×207, шаг 484, y 869…1076
    ========================================================================= */
-.section.section--control { padding-top: 54px; }
+/* Расстояние между блоками — 56px (от промокода до края белого листа — 36px) */
+.section.section--control { padding-top: 56px; }
 .section--control .section__title {
 	font-size: 48px;
 	font-weight: 700;
 	line-height: 56px;
 	letter-spacing: -.01em;
-	margin: -3px 0 20px;
+	margin: 0 0 20px;
 }
 
 .control {
@@ -961,6 +962,9 @@ main {
 	padding: 0;
 }
 .section.section--fly { padding-top: 56px; }
+/* «Популярные направления» и FAQ — тоже 56px от предыдущего блока */
+#routes.section,
+.section.section--faq { padding-top: 56px; }
 
 .fly {
 	position: relative;
@@ -1014,13 +1018,13 @@ main {
    Сетка 3×3: колонки по 453, строки по 235, зазор 22. Высота 749.
    Картинки (SVG) стоят в натуральную величину, как в макете.
    ========================================================================= */
-.section.section--comfort { padding-top: 54px; }
+.section.section--comfort { padding-top: 56px; }
 .section--comfort .section__title {
 	font-size: 48px;
 	font-weight: 700;
 	line-height: 56px;
 	letter-spacing: -.01em;
-	margin: -3px 0 18px;
+	margin: 0 0 18px;
 }
 
 .bento {
