@@ -977,21 +977,7 @@ function initSearch() {
 	});
 }
 
-/* ---------------- Переключатель языка (заглушка) ---------------- */
-function initLang() {
-	document.querySelectorAll('.lang__item').forEach((item) => {
-		item.addEventListener('click', (e) => {
-			e.preventDefault();
-			// TODO: подключить словари переводов (ru / ky)
-			document.querySelectorAll('.lang__item').forEach((i) => {
-				i.classList.remove('is-active');
-				i.removeAttribute('aria-current');
-			});
-			item.classList.add('is-active');
-			item.setAttribute('aria-current', 'true');
-		});
-	});
-}
+/* Переключатель языка RU / KG — в отдельном файле js/i18n.js */
 
 /* ---------------- Аккордеон FAQ: открыт только один пункт ---------------- */
 function initFaq() {
@@ -1035,6 +1021,5 @@ document.addEventListener('DOMContentLoaded', () => {
 	initDatesAndPax();
 	initSearch();
 	initFlyCta();
-	initLang();
 	initFaq();
 });
