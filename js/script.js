@@ -31,7 +31,7 @@ const ROUTES = [
 		country: 'Россия',
 		photo: 'assets/route-spb.jpg',
 		price: 44900, oldPrice: 53500, discount: 16,
-		url: 'https://avia.tutu.ru/f/Bishkek/Sankt-Peterburg/',
+		url: 'https://avia.tutu.ru/f/Bishkek/Sankt-peterburg/',
 		departure: null, arrival: null,
 	},
 	{
@@ -39,7 +39,7 @@ const ROUTES = [
 		country: 'Россия',
 		photo: 'assets/route-spb-2.jpg',
 		price: 46200, oldPrice: 55000, discount: 16,
-		url: 'https://avia.tutu.ru/f/Osh/Sankt-Peterburg/',
+		url: 'https://avia.tutu.ru/f/Osh/Sankt-peterburg/',
 		departure: null, arrival: null,
 	},
 	{
@@ -194,16 +194,224 @@ function initDateChips() {
 	});
 }
 
-/* ---------------- Отправка формы поиска ---------------- */
-function initSearchSubmit() {
+/* =========================================================================
+   ПОИСК: подсказки городов в полях «Откуда» / «Куда» и переход в выдачу
+   ========================================================================= */
+
+/* Города: название, страна (вторая строка подсказки), slug для ссылки Туту */
+const CITIES = [
+	{ name: 'Бишкек',          country: 'Кыргызстан', slug: 'Bishkek' },
+	{ name: 'Ош',              country: 'Кыргызстан', slug: 'Osh' },
+	{ name: 'Москва',          country: 'Россия',     slug: 'Moskva' },
+	{ name: 'Санкт-Петербург', country: 'Россия',     slug: 'Sankt-peterburg' },
+	{ name: 'Новосибирск',     country: 'Россия',     slug: 'Novosibirsk' },
+	{ name: 'Екатеринбург',    country: 'Россия',     slug: 'Ekaterinburg' },
+	{ name: 'Казань',          country: 'Россия',     slug: 'Kazan' },
+	{ name: 'Красноярск',      country: 'Россия',     slug: 'Krasnoyarsk' },
+	{ name: 'Благовещенск',    country: 'Россия',     slug: 'Blagoveshcensk' },
+];
+
+/* Популярные маршруты (таблица «Кыргызстан → Маршруты»).
+   По ним строится список «куда летят» из выбранного города. */
+const SEARCH_ROUTES = [
+	['Москва', 'Ош'],
+	['Ош', 'Москва'],
+	['Москва', 'Бишкек'],
+	['Бишкек', 'Москва'],
+	['Санкт-Петербург', 'Ош'],
+	['Ош', 'Санкт-Петербург'],
+	['Новосибирск', 'Бишкек'],
+	['Санкт-Петербург', 'Бишкек'],
+	['Благовещенск', 'Ош'],
+	['Красноярск', 'Ош'],
+	['Новосибирск', 'Ош'],
+	['Екатеринбург', 'Бишкек'],
+	['Екатеринбург', 'Ош'],
+	['Бишкек', 'Новосибирск'],
+	['Ош', 'Новосибирск'],
+	['Бишкек', 'Санкт-Петербург'],
+	['Бишкек', 'Казань'],
+	['Бишкек', 'Красноярск'],
+];
+
+/* Если второй город не выбран — показываем эти списки */
+const DEFAULT_FROM = ['Бишкек', 'Ош', 'Москва', 'Санкт-Петербург', 'Новосибирск', 'Екатеринбург'];
+const DEFAULT_TO   = ['Москва', 'Санкт-Петербург', 'Новосибирск', 'Казань', 'Бишкек', 'Ош'];
+
+const SUGGEST_LIMIT = 6;
+
+const norm = (s) => s.trim().toLowerCase().replace(/ё/g, 'е');
+const findCity = (value) => CITIES.find((c) => norm(c.name) === norm(value || ''));
+const cityByName = (name) => CITIES.find((c) => c.name === name);
+
+function getSuggestions(role, query, otherValue) {
+	const other = findCity(otherValue);
+	let list;
+
+	if (query) {
+		// Пользователь печатает: сначала совпадения с начала слова, потом внутри
+		const q = norm(query);
+		const starts = CITIES.filter((c) => norm(c.name).startsWith(q));
+		const inside = CITIES.filter((c) => !norm(c.name).startsWith(q) && norm(c.name).includes(q));
+		list = [...starts, ...inside];
+	} else {
+		// Поле пустое или только что открыто: популярные направления
+		let related = [];
+		if (other) {
+			related = role === 'to'
+				? SEARCH_ROUTES.filter((r) => r[0] === other.name).map((r) => r[1])
+				: SEARCH_ROUTES.filter((r) => r[1] === other.name).map((r) => r[0]);
+		}
+		const names = [...new Set([...related, ...(role === 'to' ? DEFAULT_TO : DEFAULT_FROM)])];
+		list = names.map(cityByName).filter(Boolean);
+	}
+
+	if (other) list = list.filter((c) => c !== other);
+	return list.slice(0, SUGGEST_LIMIT);
+}
+
+function initSearch() {
 	const form = document.getElementById('search');
 	if (!form) return;
 
+	const fields = {
+		from: form.querySelector('[data-role="from"]'),
+		to:   form.querySelector('[data-role="to"]'),
+	};
+	const inputs = {
+		from: fields.from.querySelector('.search__input'),
+		to:   fields.to.querySelector('.search__input'),
+	};
+
+	Object.keys(fields).forEach((role) => {
+		const field = fields[role];
+		const input = inputs[role];
+		const otherInput = inputs[role === 'from' ? 'to' : 'from'];
+
+		const list = document.createElement('ul');
+		list.className = 'suggest';
+		list.id = `suggest-${role}`;
+		list.setAttribute('role', 'listbox');
+		list.hidden = true;
+		field.appendChild(list);
+
+		input.setAttribute('role', 'combobox');
+		input.setAttribute('aria-controls', list.id);
+		input.setAttribute('aria-expanded', 'false');
+		input.setAttribute('aria-autocomplete', 'list');
+
+		let items = [];
+		let active = -1;
+		let typed = false;   // false — показываем популярные, true — фильтруем по вводу
+
+		const setActive = (i) => {
+			active = i;
+			list.querySelectorAll('.suggest__item').forEach((el, idx) => {
+				el.classList.toggle('is-active', idx === active);
+				el.setAttribute('aria-selected', idx === active ? 'true' : 'false');
+			});
+		};
+
+		const render = () => {
+			items = getSuggestions(role, typed ? input.value : '', otherInput.value);
+			if (!items.length) { close(); return; }
+
+			list.innerHTML = items.map((c, i) => `
+				<li class="suggest__item" role="option" data-index="${i}">
+					<span class="suggest__name">${c.name}</span>
+					<span class="suggest__country">${c.country}</span>
+				</li>`).join('');
+			list.hidden = false;
+			input.setAttribute('aria-expanded', 'true');
+
+			const current = findCity(input.value);
+			setActive(current ? Math.max(items.indexOf(current), 0) : 0);
+		};
+
+		const close = () => {
+			list.hidden = true;
+			input.setAttribute('aria-expanded', 'false');
+			active = -1;
+		};
+
+		const pick = (i) => {
+			const city = items[i];
+			if (!city) return;
+			input.value = city.name;
+			typed = false;
+			close();
+			// После «Откуда» сразу предлагаем «Куда»
+			if (role === 'from') inputs.to.focus();
+			else input.blur();
+		};
+
+		// Клик по любому месту поля ставит курсор в поле
+		field.addEventListener('mousedown', (e) => {
+			if (e.target === input || list.contains(e.target)) return;
+			e.preventDefault();
+			input.focus();
+		});
+
+		input.addEventListener('focus', () => {
+			typed = false;
+			input.select();
+			render();
+		});
+
+		input.addEventListener('input', () => {
+			typed = input.value.trim() !== '';
+			render();
+		});
+
+		input.addEventListener('blur', () => {
+			close();
+			// Если ввели город без выбора из списка — подставляем правильное написание
+			const city = findCity(input.value);
+			if (city) input.value = city.name;
+		});
+
+		input.addEventListener('keydown', (e) => {
+			if (list.hidden) {
+				if (e.key === 'ArrowDown') { render(); e.preventDefault(); }
+				return;
+			}
+			if (e.key === 'ArrowDown') {
+				e.preventDefault();
+				setActive((active + 1) % items.length);
+			} else if (e.key === 'ArrowUp') {
+				e.preventDefault();
+				setActive((active - 1 + items.length) % items.length);
+			} else if (e.key === 'Enter') {
+				e.preventDefault();
+				pick(active);
+			} else if (e.key === 'Escape') {
+				close();
+			}
+		});
+
+		// mousedown, чтобы поле не теряло фокус раньше выбора
+		list.addEventListener('mousedown', (e) => {
+			e.preventDefault();
+			const li = e.target.closest('.suggest__item');
+			if (li) pick(Number(li.dataset.index));
+		});
+		list.addEventListener('mousemove', (e) => {
+			const li = e.target.closest('.suggest__item');
+			if (li && Number(li.dataset.index) !== active) setActive(Number(li.dataset.index));
+		});
+	});
+
+	// «Найти авиабилеты» → выдача Туту по направлению
 	form.addEventListener('submit', (e) => {
 		e.preventDefault();
-		// TODO: собрать параметры и редиректить в поиск Туту.
-		// Пока ведём на общую страницу авиапоиска.
-		window.open('https://avia.tutu.ru/', '_blank', 'noopener');
+
+		const from = findCity(inputs.from.value);
+		const to = findCity(inputs.to.value);
+
+		if (!from) { inputs.from.focus(); return; }
+		if (!to || to === from) { inputs.to.focus(); return; }
+
+		window.open(`https://avia.tutu.ru/f/${from.slug}/${to.slug}/`, '_blank', 'noopener');
 	});
 }
 
@@ -241,7 +449,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	initPromoCopy();
 	initSwap();
 	initDateChips();
-	initSearchSubmit();
+	initSearch();
 	initLang();
 	initFaq();
 });
