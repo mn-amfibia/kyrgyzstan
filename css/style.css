@@ -271,7 +271,7 @@ input:focus { outline: none; }
    Между сегментами — щель 2px фона страницы. */
 .search {
 	position: relative;
-	z-index: 3;
+	z-index: 4;   /* выше ряда плашек (.hints, 3), иначе плашки видны поверх календаря */
 	display: grid;
 	grid-template-columns: 276px 56px 276px 160px 160px 276px 188px;
 	gap: 2px;
@@ -417,7 +417,7 @@ input:focus { outline: none; }
 	border-radius: 50%;
 	color: var(--ink);
 }
-.cal__nav:hover:not(:disabled) { background: var(--surface); }
+.cal__nav:hover:not(:disabled) { background: #EEEDFB; }
 .cal__nav:disabled { color: #C4C6D4; cursor: default; }
 .cal__nav svg {
 	width: 20px; height: 20px;
@@ -441,7 +441,7 @@ input:focus { outline: none; }
 	justify-self: center;
 	width: 44px;
 	height: 44px;
-	border-radius: 50%;
+	border-radius: 12px;   /* мягкий квадрат, как на avia.tutu.ru */
 	font-size: 17px;
 	font-weight: 500;
 	line-height: 44px;
@@ -552,20 +552,24 @@ input:focus { outline: none; }
 	margin-top: 10px;
 }
 .hints__group { display: flex; gap: 4px; padding-left: 0; }
+.hints__group--from   { grid-column: 1; }
+.hints__group--to     { grid-column: 3; }
 .hints__group--date   { grid-column: 4; }
 .hints__group--return { grid-column: 5; }
+/* Белые плашки-подсказки; при наведении белый чуть темнеет */
 .chip {
-	height: 20px;
-	padding: 0 7px;
-	border-radius: 5px;
-	background: rgba(255,255,255,.16);
-	color: rgba(255,255,255,.95);
+	height: 24px;
+	padding: 0 8px;
+	border-radius: 6px;
+	background: var(--white);
+	color: var(--ink);
 	font-size: 13px;
 	font-weight: 500;
-	line-height: 20px;
+	line-height: 24px;
 	white-space: nowrap;
+	transition: background .15s ease;
 }
-.chip:hover { background: rgba(255,255,255,.28); }
+.chip:hover { background: #EEEDFB; }
 
 .hotels-toggle {
 	grid-column: 6;
