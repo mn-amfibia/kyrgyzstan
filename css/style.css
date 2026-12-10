@@ -1168,91 +1168,123 @@ main {
 .disclaimer a:hover { color: var(--purple-deep); }
 
 /* =========================================================================
-   ПОДВАЛ
+   ПОДВАЛ — статичная версия 1920, снята 1:1 с макета.
+   Фиолетовая плашка на всю ширину, высота 548, верхние углы r 38.
+   Контент начинается на 14px правее сетки 1404 (x 272).
+   Колонки: x 272 / 660 / 1000 / 1340. Заголовки 17/20, ссылки 15/32.
    ========================================================================= */
 .footer {
 	margin-top: 56px;   /* 56px от примечания FAQ, как между остальными блоками */
-	padding: 28px 0 28px;
-	border-radius: 28px 28px 0 0;
+	height: 548px;
+	border-radius: 38px 38px 0 0;
 	background: var(--purple);
 	color: var(--white);
 }
-.footer__logo { height: 28px; width: auto; margin-bottom: 20px; }
+.footer .container {
+	position: relative;
+	width: 1404px;
+	max-width: none;
+	height: 100%;
+	padding: 0;
+}
+.footer__logo {
+	position: absolute;
+	left: 13px;
+	top: 39px;
+	width: 127px;
+	height: 46px;
+	max-width: none;
+}
 
-.footer__grid {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: 20px;
-	padding-bottom: 18px;
+.footer__grid { display: contents; }
+.footer__col {
+	position: absolute;
+	top: 121px;
 }
+.footer__col--app      { left: 14px; }
+.footer__col:nth-child(2) { left: 402px; }
+.footer__col:nth-child(3) { left: 742px; }
+.footer__col:nth-child(4) { left: 1082px; }
+
 .footer__col h4 {
-	margin-bottom: 10px;
-	font-size: 15px;
-	font-weight: 600;
-	line-height: 1.3;
+	margin: 0 0 7px;
+	font-size: 17px;
+	font-weight: 500;
+	line-height: 20px;
 	color: var(--white);
+	white-space: nowrap;
 }
-.footer__col .footer__h4--extra { margin-top: 18px; }
-.footer__col a {
+.footer__col .footer__h4--extra { margin-top: 32px; }
+.footer__col > a {
 	display: block;
-	padding: 5px 0;
-	color: rgba(255,255,255,.75);
-	font-size: 14px;
-	font-weight: 400;
-	line-height: 1.35;
+	width: max-content;
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 32px;
+	color: rgba(255,255,255,.6);
+	white-space: nowrap;
 	transition: color .15s ease;
 }
-.footer__col a:hover { color: var(--white); }
+.footer__col > a:hover { color: var(--white); }
 
-.footer__app { display: flex; gap: 14px; align-items: flex-start; }
+/* QR 259×259 (белая плашка r 19) + 4 кнопки магазинов 56×56 r 12, шаг 68 */
+.footer__app {
+	display: flex;
+	gap: 9px;
+	margin-top: 16px;
+}
 .footer__qr {
 	flex: none;
-	width: 112px; height: 112px;
-	padding: 7px;
-	border-radius: 14px;
+	width: 259px;
+	height: 259px;
+	padding: 12px;
+	border-radius: 19px;
 	background: var(--white);
 }
-.footer__qr img { width: 100%; height: 100%; object-fit: contain; }
+.footer__qr img { width: 100%; height: 100%; }
 .footer__stores {
-	display: grid;
-	grid-template-columns: repeat(2, 48px);
-	gap: 8px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
 }
 .footer__stores a {
-	display: grid;
-	place-items: center;
-	width: 48px; height: 48px;
-	padding: 0;
+	display: block;
+	width: 56px;
+	height: 56px;
 	border-radius: 12px;
-	background: var(--white);
-	overflow: hidden;
+	transition: transform .15s ease;
 }
-.footer__stores img { width: 100%; height: 100%; object-fit: contain; }
+.footer__stores a:hover { transform: translateY(-2px); }
+.footer__stores img { width: 56px; height: 56px; }
 
-.footer__socials { display: flex; gap: 8px; margin-top: 2px; flex-wrap: wrap; }
+/* Соцсети 32×32, шаг 40 */
+.footer__socials {
+	display: flex;
+	gap: 8px;
+	margin-top: 13px;
+}
 .footer__socials a {
-	display: grid;
-	place-items: center;
-	width: 40px; height: 40px;
-	padding: 0;
-	border-radius: 12px;
-	background: rgba(255,255,255,.16);
-	overflow: hidden;
+	display: block;
+	width: 32px;
+	height: 32px;
+	transition: transform .15s ease;
 }
-.footer__socials img { width: 100%; height: 100%; object-fit: cover; }
+.footer__socials a:hover { transform: translateY(-2px); }
+.footer__socials img { width: 32px; height: 32px; }
 
-.footer__site {
-	font-size: 14px;
-	font-weight: 400;
-	line-height: 1.4;
-	color: rgba(255,255,255,.9);
-}
+/* Две строки внизу: y 437 и 469 */
+.footer__site,
 .footer__legal {
-	margin-top: 4px;
-	font-size: 12.5px;
-	line-height: 1.45;
-	color: rgba(255,255,255,.6);
+	position: absolute;
+	left: 14px;
+	margin: 0;
+	font-size: 15px;
+	font-weight: 400;
+	line-height: 20px;
+	white-space: nowrap;
 }
+.footer__site  { top: 437px; color: var(--white); }
+.footer__legal { top: 469px; color: rgba(255,255,255,.6); }
 
 /* =========================================================================
    576px — крупные телефоны
@@ -1276,9 +1308,6 @@ main {
 	.carousel__row { gap: 12px; margin-inline: -20px; padding-inline: 20px; }
 	.route { flex-basis: 31%; }
 
-	.footer { padding: 32px 0 32px; border-radius: 40px 40px 0 0; }
-	.footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
-	.footer__logo { height: 32px; }
 }
 
 /* =========================================================================
@@ -1290,8 +1319,6 @@ main {
 
 	.route { flex-basis: 23.5%; }
 
-	.footer__grid { grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 28px 36px; }
-	.footer__col--app { grid-row: span 1; }
 }
 
 /* =========================================================================
@@ -1313,11 +1340,6 @@ main {
 	.route__name { font-size: 18px; }
 	.route__now { font-size: 19px; }
 
-	.footer { padding: 36px 0 32px; }
-	.footer__grid { grid-template-columns: max(32%, 360px) 1fr 1.2fr 1fr; gap: 30px 24px; }
-	.footer__qr { width: 160px; height: 160px; }
-	.footer__stores { grid-template-columns: repeat(2, 52px); }
-	.footer__stores a { width: 52px; height: 52px; }
 }
 
 /* =========================================================================
