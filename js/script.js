@@ -1004,6 +1004,28 @@ function initFaq() {
 	});
 }
 
+/* ---------------- «Выбрать билет» → наверх к форме поиска ----------------
+   Плавно прокручиваем к началу страницы (виден весь первый экран с формой)
+   и ставим курсор в «Куда» — сразу открывается список направлений. */
+function initFlyCta() {
+	const cta = document.querySelector('.fly__cta');
+	const to = document.querySelector('[data-role="to"] .search__input');
+	if (!cta || !to) return;
+
+	cta.addEventListener('click', (e) => {
+		e.preventDefault();
+		let done = false;
+		const focusTo = () => {
+			if (done) return;
+			done = true;
+			to.focus({ preventScroll: true });
+		};
+		window.addEventListener('scrollend', focusTo, { once: true });
+		setTimeout(focusTo, 1200);   // запасной вариант для браузеров без scrollend
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+	});
+}
+
 /* ---------------- Старт ---------------- */
 document.addEventListener('DOMContentLoaded', () => {
 	renderRoutes();
@@ -1012,6 +1034,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	initSwap();
 	initDatesAndPax();
 	initSearch();
+	initFlyCta();
 	initLang();
 	initFaq();
 });
