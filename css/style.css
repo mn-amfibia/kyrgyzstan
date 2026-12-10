@@ -764,195 +764,197 @@ main {
 .control__card:nth-child(3) .control__num { bottom: 16px; }
 
 /* =========================================================================
-   ПОПУЛЯРНЫЕ НАПРАВЛЕНИЯ (фиолетовая панель)
+   ПОПУЛЯРНЫЕ НАПРАВЛЕНИЯ — статичная версия 1920, снята 1:1 с макета.
+   Панель 1404×490, r 40. Внутри отступ 32 слева/справа.
+   Карточки 255×306 (r 24, белые), шаг 271 (зазор 16): видно 5,
+   всего 10. Фото 239×150 с полями 8, r 16.
    ========================================================================= */
-.stage {
-	background: var(--purple);
-	border-radius: var(--r-panel);
-	padding: 18px 14px 16px;
-	overflow: hidden;
+.section--routes .container {
+	width: 1404px;
+	max-width: none;
+	padding: 0;
 }
+.stage {
+	position: relative;
+	height: 490px;
+	border-radius: 40px;
+	background: var(--purple);
+}
+
+/* Шапка панели */
 .stage__head {
+	position: relative;
+	height: 145px;
+}
+.stage__title {
+	position: absolute;
+	left: 32px;
+	top: 31px;
+	margin: 0;
+	font-size: 49px;
+	font-weight: 500;
+	line-height: 56px;
+	letter-spacing: 0;
+	color: var(--white);
+	white-space: nowrap;
+}
+.stage__sub {
+	position: absolute;
+	left: 32px;
+	top: 89px;
+	margin: 0;
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 24px;
+	color: var(--white);
+	white-space: nowrap;
+}
+
+/* «Все направления» 172×40, r 10 */
+.see-all {
+	position: absolute;
+	right: 37px;
+	top: 35px;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 12px;
-	margin-bottom: 14px;
-}
-.stage__title {
-	font-size: 20px;
-	font-weight: 700;
-	line-height: 1.15;
-	letter-spacing: -.02em;
-	color: var(--white);
-}
-.stage__sub {
-	margin-top: 2px;
-	font-size: 12px;
-	font-weight: 500;
-	color: rgba(255,255,255,.85);
-}
-
-.see-all {
-	display: inline-flex;
-	align-items: center;
-	gap: 5px;
-	flex: none;
-	height: 32px;
-	padding: 0 10px 0 12px;
-	border-radius: 8px;
+	width: 172px;
+	height: 40px;
+	padding: 0 12px 0 13px;
+	border-radius: 10px;
 	background: var(--white);
 	color: var(--ink);
-	font-size: 13px;
+	font-size: 15px;
 	font-weight: 500;
+	line-height: 1;
 	white-space: nowrap;
 	transition: background .15s ease;
 }
 .see-all:hover { background: #EFEFF5; }
 .see-all svg {
-	width: 13px; height: 13px;
-	fill: none; stroke: currentColor; stroke-width: 2;
+	width: 18px; height: 18px;
+	fill: none; stroke: currentColor; stroke-width: 1.8;
 	stroke-linecap: round; stroke-linejoin: round;
 }
 
 /* ====== Карусель ====== */
-.carousel { position: relative; }
+.carousel {
+	position: relative;
+	margin: 0 32px;
+}
+/* Окно карусели: ровно 5 карточек (5×255 + 4×16 = 1339) */
+.carousel__viewport {
+	overflow-x: auto;
+	overflow-y: hidden;
+	scrollbar-width: none;
+	overscroll-behavior-x: contain;
+	cursor: grab;
+	user-select: none;
+	-webkit-user-select: none;
+}
+.carousel__viewport::-webkit-scrollbar { display: none; }
+.carousel__viewport.is-dragging { cursor: grabbing; }
+.carousel__viewport.is-dragging .route { pointer-events: none; }
+
 .carousel__row {
 	display: flex;
-	gap: 10px;
-	overflow-x: auto;
-	scroll-snap-type: x proximity;
-	scroll-behavior: smooth;
-	scrollbar-width: none;
-	margin-inline: -14px;
-	padding: 2px 14px 4px;
+	gap: 16px;
+	width: max-content;
 }
-.carousel__row::-webkit-scrollbar { display: none; }
 
+/* Круглые стрелки 40×40 на краю карточек, по центру фото+заголовка */
 .carousel__nav {
 	position: absolute;
-	top: 50%;
+	top: 164px;
 	z-index: 3;
-	display: none;
+	display: grid;
 	place-items: center;
-	width: 36px; height: 36px;
+	width: 40px;
+	height: 40px;
 	border-radius: 50%;
 	background: var(--white);
 	color: var(--ink);
-	box-shadow: 0 2px 12px rgba(13,11,104,.18);
 	transform: translateY(-50%);
-	transition: background .15s ease, opacity .2s ease;
+	transition: opacity .2s ease, background .15s ease;
 }
 .carousel__nav svg {
-	width: 17px; height: 17px;
-	fill: none; stroke: currentColor; stroke-width: 2;
+	width: 18px; height: 18px;
+	fill: none; stroke: currentColor; stroke-width: 1.8;
 	stroke-linecap: round; stroke-linejoin: round;
 }
-.carousel__nav--prev { left: -8px; }
-.carousel__nav--next { right: -8px; }
-.carousel__nav:hover { background: #E7E0FF; }
+.carousel__nav--prev { left: -18px; }
+.carousel__nav--next { right: -18px; }
+.carousel__nav:hover { background: #EEEDFB; }
 .carousel__nav:disabled { opacity: 0; pointer-events: none; }
 
-/* ====== Карточка направления ====== */
+/* ====== Карточка направления 255×306 ====== */
 .route {
-	flex: 0 0 clamp(200px, 62%, 240px);
-	min-width: 0;
-	scroll-snap-align: start;
-	display: flex;
-	flex-direction: column;
-	padding: 6px;
-	border-radius: var(--r-md);
+	flex: none;
+	display: block;
+	width: 255px;
+	height: 306px;
+	padding: 8px;
+	border-radius: 24px;
 	background: var(--white);
+	color: var(--ink);
+	-webkit-user-drag: none;
 }
 .route__media {
 	position: relative;
-	aspect-ratio: 16 / 11;
-	border-radius: 14px;
+	height: 150px;
+	border-radius: 16px;
 	overflow: hidden;
 	background: #E2E2EC;
-	flex: none;
 }
-.route__media > img { width: 100%; height: 100%; object-fit: cover; }
+.route__media > img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	pointer-events: none;
+	transition: transform .35s ease;
+}
+.route:hover .route__media > img { transform: scale(1.04); }
 
+/* Плашка «В Россию / В Кыргызстан»: #F5F5F9, высота 25, r 7 */
 .route__flag {
 	position: absolute;
 	z-index: 1;
-	top: 7px; left: 7px;
+	top: 8px;
+	left: 8px;
 	display: inline-flex;
 	align-items: center;
-	gap: 4px;
-	padding: 3px 7px;
+	gap: 5px;
+	height: 25px;
+	padding: 0 8px 0 8px;
 	border-radius: 7px;
-	background: rgba(255,255,255,.94);
+	background: #F5F5F9;
 	color: var(--ink);
-	font-size: 11px;
-	font-weight: 500;
-	line-height: 1.2;
-}
-.route__flag img { width: 14px; height: 10px; border-radius: 2px; flex: none; object-fit: cover; }
-
-.route__body {
-	display: flex;
-	flex-direction: column;
-	flex: 1;
-	padding: 11px 8px 9px;
-}
-.route__name {
-	font-size: 16px;
-	font-weight: 600;
-	line-height: 1.22;
-	letter-spacing: -.01em;
-	color: var(--ink);
-}
-.route__price {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-	margin-top: auto;
-	padding-top: 14px;
-	flex-wrap: wrap;
-}
-.route__now {
-	font-size: 17px;
-	font-weight: 600;
-	color: var(--ink);
-	white-space: nowrap;
-}
-.route__badge {
-	position: relative;
-	z-index: 0;
-	display: inline-block;
-	padding: 3px 7px 4px;
-	border-radius: 6px;
-	color: var(--white);
-	font-size: 12px;
-	font-weight: 500;
+	font-size: 15px;
+	font-weight: 400;
 	line-height: 1;
 	white-space: nowrap;
 }
-.route__badge::before {
-	content: '';
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	border-radius: inherit;
-	background: var(--orange);
-	transform: skewX(-14deg);
-}
-.route__old {
-	width: 100%;
-	margin-top: 2px;
-	font-size: 12px;
-	color: #A3A5BC;
-	text-decoration: line-through;
-	text-decoration-thickness: 1px;
-}
-.route__quote {
-	margin-top: 3px;
-	font-size: 11px;
+.route__flag-ico { width: 16px; height: 12px; flex: none; }
+
+/* Направление 24/28, две строки; «Уточнить цену» 24px */
+.route__name {
+	margin: 0;
+	padding: 17px 0 0 21px;
+	height: 97px;
+	font-size: 24px;
 	font-weight: 500;
-	line-height: 1.25;
-	color: var(--ink-muted);
+	line-height: 28px;
+	color: var(--ink);
+	white-space: nowrap;
+}
+.route__price {
+	display: block;
+	padding-left: 21px;
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 28px;
+	color: var(--ink);
+	white-space: nowrap;
 }
 
 /* =========================================================================
@@ -968,7 +970,7 @@ main {
 }
 .section.section--fly { padding-top: 56px; }
 /* «Популярные направления» и FAQ — тоже 56px от предыдущего блока */
-#routes.section,
+.section.section--routes,
 .section.section--faq { padding-top: 56px; }
 
 .fly {
@@ -1294,10 +1296,6 @@ main {
 /* =========================================================================
    576px — крупные телефоны
    ========================================================================= */
-@media (min-width: 576px) {
-	.route { flex-basis: 46%; }
-}
-
 /* =========================================================================
    768px — планшеты
    ========================================================================= */
@@ -1307,12 +1305,6 @@ main {
 	.section { padding-top: 48px; }
 	.section__title { font-size: 34px; margin-bottom: 20px; }
 
-	.stage { padding: 24px 20px 20px; }
-	.stage__title { font-size: 26px; }
-	.stage__sub { font-size: 13px; }
-	.carousel__row { gap: 12px; margin-inline: -20px; padding-inline: 20px; }
-	.route { flex-basis: 31%; }
-
 }
 
 /* =========================================================================
@@ -1321,8 +1313,6 @@ main {
 @media (min-width: 992px) {
 	.section { padding-top: 56px; }
 	.section__title { font-size: 40px; }
-
-	.route { flex-basis: 23.5%; }
 
 }
 
@@ -1335,16 +1325,6 @@ main {
 	.section { padding-top: 64px; }
 	.section__title { font-size: 44px; margin-bottom: 24px; }
 
-	.stage { padding: 28px 24px 24px; }
-	.stage__title { font-size: 30px; }
-	.stage__sub { font-size: 14px; }
-	.carousel__row { gap: 14px; margin-inline: -24px; padding-inline: 24px; }
-	.carousel__nav { display: grid; width: 40px; height: 40px; }
-	.carousel__nav--prev { left: -12px; }
-	.carousel__nav--next { right: -12px; }
-	.route__name { font-size: 18px; }
-	.route__now { font-size: 19px; }
-
 }
 
 /* =========================================================================
@@ -1356,9 +1336,6 @@ main {
 	.container { padding-inline: 0; }
 	.section { padding-top: 72px; }
 	.section__title { font-size: 48px; }
-
-	.carousel__row { margin-inline: -24px; padding-inline: 24px; }
-	.stage__title { font-size: 32px; }
 
 }
 
