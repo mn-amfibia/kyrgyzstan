@@ -108,7 +108,9 @@ input:focus { outline: none; }
 .head-wrap {
 	background: var(--purple);
 	color: var(--white);
-	overflow: hidden;
+	/* overflow не обрезаем: список городов выходит за низ блока.
+	   Горизонтальный вылет самолёта гасит body { overflow-x: clip }.
+	   Форма (.search, z-index 3) лежит выше белого листа main (z-index 2). */
 }
 .head-wrap .container {
 	width: 1404px;
@@ -277,6 +279,7 @@ input:focus { outline: none; }
 	margin-top: 36px;
 }
 .search__field {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -286,6 +289,11 @@ input:focus { outline: none; }
 	background: var(--white);
 	color: var(--ink);
 }
+.search__field[data-role="from"],
+.search__field[data-role="to"] { cursor: text; }
+.search__field[data-role="from"]:focus-within,
+.search__field[data-role="to"]:focus-within { box-shadow: inset 0 0 0 2px #7028EB; }
+.search__field[data-role="from"]:focus-within { border-radius: 10px 0 0 10px; }
 .search__field[data-role="from"] { border-radius: 10px 0 0 10px; }
 .search__label {
 	font-size: 12px;
@@ -329,6 +337,46 @@ input:focus { outline: none; }
 	white-space: nowrap;
 }
 .search__submit:hover { filter: brightness(1.08); }
+
+/* ---------- Подсказки городов под полями «Откуда» / «Куда» ----------
+   Как на avia.tutu.ru: белая карточка под полем, до 6 городов,
+   у каждого город и страна, активный пункт подсвечен сиреневым. */
+.suggest {
+	position: absolute;
+	z-index: 20;
+	top: calc(100% + 4px);
+	left: 0;
+	width: 100%;
+	min-width: 260px;
+	margin: 0;
+	padding: 10px;
+	list-style: none;
+	background: var(--white);
+	border-radius: 20px;
+	box-shadow: 0 8px 32px rgba(22, 28, 47, .16);
+	cursor: default;
+}
+.suggest[hidden] { display: none; }
+.suggest__item {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 14px 15px;
+	border-radius: 12px;
+	cursor: pointer;
+}
+.suggest__item.is-active { background: #EEEBFF; }
+.suggest__name {
+	font-size: 19px;
+	font-weight: 500;
+	line-height: 24px;
+	color: var(--ink);
+}
+.suggest__country {
+	font-size: 14px;
+	line-height: 18px;
+	color: var(--ink);
+}
 
 /* ---------- Подсказки под формой: y≈486 ---------- */
 .hints {
