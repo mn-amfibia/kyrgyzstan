@@ -255,7 +255,10 @@ input:focus { outline: none; }
 	transform: skewX(-12deg);
 }
 .pill__shield { width: 18px; height: 18px; flex: none; fill: currentColor; }
-.pill__stars { font-size: 18px; letter-spacing: 0; line-height: 1; }
+/* Рейтинг: 4 полные звезды + половинка (svg, цвет текста) */
+.pill__stars { display: flex; gap: 2px; line-height: 1; }
+.pill__stars svg { width: 17px; height: 17px; flex: none; fill: currentColor; }
+.br-m { display: none; }
 
 /* Карты оплаты: высота 34, шаг 6, y 340.
    У картинок свои скругления и прозрачные края (у HUMO — фигурный край),
@@ -705,6 +708,7 @@ main {
 
 /* Баннер 718×158, x 944…1662. Скругление 24px со всех сторон,
    как у самой плашки промокода (RU и KG — разные картинки) */
+.promo__pic { display: contents; }
 .promo__photo {
 	flex: none;
 	width: 718px;
@@ -1363,8 +1367,8 @@ html[lang="ky"] .fly__label { width: 384px; }
 
 	/* Шапка: высота 52, логотип 79×21 (y 14), переключатель 139×40 (y 4) */
 	.head-wrap .top-inner {
-		height: 52px;
-		padding-top: 4px;
+		height: 70px;
+		padding-top: 22px;
 		align-items: flex-start;
 	}
 	.logo-link { gap: 6px; margin-top: 7px; }
@@ -1424,7 +1428,8 @@ html[lang="ky"] .fly__label { width: 384px; }
 	}
 	.pill::before { border-radius: 7px; background: rgba(255,255,255,.2); transform: skewX(-12deg); }
 	.pill__shield { width: 17px; height: 17px; }
-	.pill__stars { font-size: 17px; letter-spacing: 1px; }
+	.pill__stars { gap: 1px; }
+	.pill__stars svg { width: 18px; height: 18px; }
 
 	/* Карты оплаты 40×24, шаг 46 */
 	.paycards {
@@ -1527,8 +1532,116 @@ html[lang="ky"] .fly__label { width: 384px; }
 	/* Подсказки под формой на телефоне не показываем */
 	.hints { display: none; }
 
-	/* Белый лист снизу: фиолетовый виден 25px под кнопкой */
+	/* Белый лист снизу: фиолетовый виден 33px под кнопкой, скругление 32 */
 	.hero { padding-bottom: 61px; }
+
+	/* ---------- Блоки ниже: поля 16px (на 390 — 20px, как в макете) ---------- */
+	.section--promo .container,
+	.section--control .container {
+		width: 100%;
+		padding: 0 20px;
+	}
+	.section--control .container { padding: 0 12px 0 20px; }
+
+	/* ---------- Промокод: 350×146, r 24, фото справа 107px ----------
+	   32px от края белого листа */
+	.section.section--promo { padding-top: 32px; }
+	.promo {
+		position: relative;
+		height: 146px;
+		border-radius: 24px;
+	}
+	.promo__body {
+		position: relative;
+		z-index: 1;
+		padding: 23px 0 0 20px;
+	}
+	.promo__title {
+		font-size: 17px;
+		font-weight: 500;
+		line-height: 20px;
+		letter-spacing: 0;
+		white-space: nowrap;
+	}
+	.promo__sub {
+		margin-top: 6px;
+		font-size: 14px;
+		line-height: 18px;
+	}
+	.br-m { display: inline; }
+	.promo__row {
+		gap: 10px;
+		margin-top: 12px;
+	}
+	.promo__code {
+		width: 137px;
+		height: 34px;
+		gap: 7px;
+		border-radius: 9px;
+		font-size: 15px;
+	}
+	.promo__ico { width: 17px; height: 17px; }
+	.promo__expiry {
+		font-size: 10px;
+		line-height: 9px;
+		white-space: nowrap;
+	}
+	/* Фото: скругление 24 со всех сторон, выходит за правый край */
+	.promo__photo {
+		position: absolute;
+		top: 0;
+		left: calc(100% - 37px);
+		width: 363px;
+		height: 146px;
+		border-radius: 24px;
+	}
+	.promo { overflow: visible; }
+	.section--promo .container { overflow: hidden; padding-right: 0; }
+	.section--promo .promo { margin-right: 20px; }
+
+	/* ---------- Контролируйте вашу поездку ---------- */
+	.section.section--control { padding-top: 40px; }
+	.section--control .section__title {
+		font-size: 34px;
+		font-weight: 700;
+		line-height: 38px;
+		letter-spacing: 0;
+		margin: 0 0 4px;
+	}
+	.control {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+	.control__card {
+		height: auto;
+		min-height: 185px;
+		padding: 30px 20px 70px;
+		border-radius: 22px;
+	}
+	.control__card h3 {
+		font-size: 17px;
+		font-weight: 500;
+		line-height: 22px;
+		margin-bottom: 4px;
+	}
+	.control__card p,
+	.control__card:nth-child(2) p,
+	.control__card:nth-child(3) p {
+		max-width: 300px;
+		font-size: 14.5px;
+		line-height: 20px;
+	}
+	html[lang="ky"] .control__card p { max-width: 255px; }
+	.control__num {
+		right: 21px;
+		bottom: 10px;
+		width: 70px;
+	}
+	.control__card:nth-child(3) .control__num { bottom: 13px; }
+
+	/* Скругление белого листа сверху и подвала — 32 */
+	main { border-radius: 32px 32px 0 0; }
+	.footer { border-radius: 32px 32px 0 0; }
 
 	/* Пока остальные блоки не адаптированы — без горизонтальной прокрутки */
 	html { overflow-x: hidden; }
