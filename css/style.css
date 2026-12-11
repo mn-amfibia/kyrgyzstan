@@ -259,6 +259,11 @@ input:focus { outline: none; }
 .pill__stars { display: flex; gap: 2px; line-height: 1; }
 .pill__stars svg { width: 17px; height: 17px; flex: none; fill: currentColor; }
 .br-m { display: none; }
+/* Элементы только для телефона */
+.bento__img-m { display: none; }
+.fly__pic { display: contents; }
+.footer__links,
+.footer__social-block { display: contents; }
 
 /* Карты оплаты: высота 34, шаг 6, y 340.
    У картинок свои скругления и прозрачные края (у HUMO — фигурный край),
@@ -1653,4 +1658,334 @@ html[lang="ky"] .fly__label { width: 384px; }
 
 	/* Пока остальные блоки не адаптированы — без горизонтальной прокрутки */
 	html { overflow-x: hidden; }
+
+	/* =====================================================================
+	   ПОПУЛЯРНЫЕ НАПРАВЛЕНИЯ (телефон): панель 358×420, r 24,
+	   карточки 211×264 r 18, видна одна и край второй — листается пальцем
+	   ===================================================================== */
+	.section--routes .container { width: 100%; padding: 0 16px; }
+	.section.section--routes { padding-top: 40px; }
+	.stage {
+		height: auto;
+		padding-bottom: 32px;
+		border-radius: 24px;
+		overflow: hidden;
+	}
+	.stage__head { height: 126px; }
+	.stage__title {
+		left: 18px;
+		top: 22px;
+		font-size: 24px;
+		font-weight: 400;
+		line-height: 28px;
+		white-space: normal;
+		max-width: 200px;
+	}
+	.stage__sub {
+		left: 18px;
+		top: 85px;
+		font-size: 15px;
+		line-height: 18px;
+	}
+	.carousel { margin: 0; }
+	.carousel__viewport {
+		cursor: auto;
+		scroll-snap-type: x mandatory;
+		scroll-padding-left: 16px;
+	}
+	.carousel__row { gap: 15px; padding: 0 16px; }
+	.carousel__nav { display: none; }
+	.route {
+		width: 211px;
+		height: 264px;
+		padding: 6px;
+		border-radius: 18px;
+		scroll-snap-align: start;
+	}
+	.route__media { height: 129px; border-radius: 13px; }
+	.route__flag {
+		top: 8px;
+		left: 7px;
+		height: 21px;
+		padding: 0 6px;
+		gap: 4px;
+		border-radius: 6px;
+		font-size: 12px;
+	}
+	.route__flag-ico { width: 13px; height: 10px; }
+	.route__name {
+		padding: 19px 0 0 18px;
+		height: 82px;
+		font-size: 20.5px;
+		font-weight: 400;
+		line-height: 24px;
+	}
+	.route__price {
+		padding-left: 18px;
+		font-size: 20.5px;
+		font-weight: 400;
+		line-height: 24px;
+	}
+
+	/* =====================================================================
+	   ЛЕТИМ В РОССИЮ (телефон): вертикальная карточка 358×546 — целиком
+	   картинка из макета (в ней уже заголовок и подложка), сверху — текст и кнопка
+	   ===================================================================== */
+	.section--fly .container { width: 100%; padding: 0 16px; }
+	.section.section--fly { padding-top: 40px; }
+	.fly {
+		height: auto;
+		aspect-ratio: 358 / 546;
+		border-radius: 32px;
+		overflow: hidden;
+	}
+	.fly__bg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	/* заголовок на телефоне уже нарисован в картинке */
+	.fly__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+	.fly__sub,
+	.fly__cta { display: none; }
+	/* вся нижняя кнопка картинки — кликабельная */
+	.fly__pic + .fly__title + .fly__sub + .fly__cta,
+	.fly .fly__cta {
+		display: block;
+		position: absolute;
+		left: 4.4%;
+		right: 4.4%;
+		top: auto;
+		bottom: 3.8%;
+		width: auto;
+		height: 11.7%;
+		background: transparent;
+		font-size: 0;
+		color: transparent;
+	}
+
+	/* =====================================================================
+	   ДУМАЕМ О КОМФОРТЕ (телефон): 5 карточек 358×119 в столбик, зазор 23,
+	   текст 20/24 слева, картинка справа
+	   ===================================================================== */
+	.section--comfort .container { width: 100%; padding: 0 16px; }
+	.section.section--comfort { padding-top: 40px; }
+	.section--comfort .section__title {
+		font-size: 34px;
+		font-weight: 700;
+		line-height: 37px;
+		margin: 0 0 15px;
+		white-space: normal;
+	}
+	.bento {
+		display: flex;
+		flex-direction: column;
+		gap: 17px;
+	}
+	.bento__cell,
+	.bento__cell--wallet,
+	.bento__cell--users,
+	.bento__cell--years,
+	.bento__cell--refund,
+	.bento__cell--support {
+		height: 125px;
+		border-radius: 18px;
+	}
+	.bento__cell--years   { order: 1; }
+	.bento__cell--users   { order: 2; }
+	.bento__cell--wallet  { order: 3; }
+	.bento__cell--support { order: 4; }
+	.bento__cell--refund  { order: 5; }
+	.bento__img { display: none; }
+	.bento__img-m {
+		display: block;
+		position: absolute;
+		top: 0;
+		right: 0;
+		height: 100%;
+		width: auto;
+		max-width: none;
+		pointer-events: none;
+	}
+	.bento__cell h3,
+	.bento__cell--wallet h3,
+	.bento__cell--users h3,
+	.bento__cell--years h3,
+	.bento__cell--refund h3,
+	.bento__cell--support h3 {
+		left: 19px;
+		top: 15px;
+		right: auto;
+		bottom: auto;
+		font-size: 22px;
+		font-weight: 500;
+		line-height: 25px;
+		white-space: normal;
+	}
+	/* на телефоне — «Путешествуют с нами» вместо «путешествуют с нами» и другие переносы */
+	.bento__cell--users h3 { max-width: 150px; }
+	.bento__cell--users h3::first-letter { text-transform: uppercase; }
+	.bento__cell--wallet h3,
+	.bento__cell--years h3 { max-width: 230px; }
+	.bento__cell--refund h3 { max-width: 250px; }
+	.bento__cell--support h3 { max-width: 170px; }
+	.bento__cell h3 br { display: none; }
+	/* кыргызские тексты длиннее — чуть мельче, чтобы не наезжали на картинки */
+	html[lang="ky"] .bento__cell h3 { font-size: 18px; line-height: 21px; max-width: 200px; }
+	html[lang="ky"] .bento__cell--users h3 { max-width: 130px; }
+	html[lang="ky"] .bento__cell--wallet h3 { max-width: 170px; }
+	.bento__cell--support h3 br,
+	.bento__cell--wallet h3 br,
+	.bento__cell--years h3 br { display: inline; }
+	/* «Услуга возврата полной / стоимости / билета» — как в макете */
+	.bento__cell--refund h3 br:not(.br-d) { display: inline; }
+
+	/* =====================================================================
+	   FAQ (телефон)
+	   ===================================================================== */
+	.section--faq .container { width: 100%; padding: 0 16px; }
+	.section.section--faq { padding-top: 40px; }
+	.section--faq .section__title {
+		font-size: 33px;
+		font-weight: 700;
+		line-height: 38px;
+		margin: 0 0 18px;
+		white-space: normal;
+	}
+	.faq { gap: 14px; }
+	.faq__item { border-radius: 20px; }
+	.faq__item summary {
+		height: auto;
+		min-height: 77px;
+		padding: 16px 24px 16px 17px;
+		gap: 24px;
+		font-size: 18.5px;
+		line-height: 20px;
+	}
+	.faq__chev { width: 16px; height: 10px; }
+	.faq__item > p {
+		margin: -6px 17px 0;
+		padding-bottom: 20px;
+		font-size: 16px;
+		line-height: 21px;
+	}
+	.disclaimer {
+		margin-top: 28px;
+		font-size: 16px;
+		line-height: 18px;
+	}
+
+	/* =====================================================================
+	   ПОДВАЛ (телефон): логотип, разделы-аккордеоны, соцсети,
+	   приложения, ссылки компании, две строки внизу
+	   ===================================================================== */
+	.footer {
+		height: auto;
+		margin-top: 40px;
+		padding: 0 0 60px;
+	}
+	.footer .container {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		height: auto;
+		padding: 0 32px;
+	}
+	.footer__logo {
+		position: static;
+		width: 130px;
+		height: auto;
+		margin: 42px 0 31px -2px;
+	}
+	.footer__grid { display: contents; }
+	.footer__col {
+		position: static;
+		display: contents;
+	}
+	.footer__col h4 { margin: 0; font-size: 17px; line-height: 20px; }
+
+	/* порядок блоков */
+	.footer__col--travel .footer__acc:first-child { order: 1; }
+	.footer__col--travel .footer__links:nth-of-type(1) { order: 2; }
+	.footer__col--travel .footer__h4--extra { order: 3; }
+	.footer__col--travel .footer__links:nth-of-type(2) { order: 4; }
+	.footer__col--help .footer__acc { order: 5; }
+	.footer__col--help .footer__links { order: 6; }
+	.footer__social-block { order: 7; }
+	.footer__col--app { order: 8; }
+	.footer__col--company { order: 9; }
+	.footer__site { order: 10; }
+	.footer__legal { order: 11; }
+
+	/* аккордеоны */
+	.footer__col .footer__acc,
+	.footer__col .footer__h4--extra.footer__acc {
+		position: relative;
+		display: flex;
+		align-items: center;
+		height: 24px;
+		margin: 0 0 18px;
+		padding-right: 40px;
+		cursor: pointer;
+	}
+	.footer__acc::after {
+		content: '';
+		position: absolute;
+		right: 0;
+		top: 0;
+		width: 24px;
+		height: 24px;
+		border-radius: 6px;
+		background: rgba(255,255,255,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m8 10 4 4 4-4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat;
+		transition: transform .2s ease;
+	}
+	.footer__acc.is-open::after { transform: rotate(180deg); }
+	.footer__links {
+		display: none;
+		flex-direction: column;
+		margin: -6px 0 16px;
+	}
+	.footer__acc.is-open + .footer__links { display: flex; }
+	.footer__col .footer__links > a { line-height: 30px; }
+	.footer__col--help .footer__links { margin-bottom: 16px; }
+
+	/* соцсети: 48×48 r 12, шаг 56 */
+	.footer__social-block {
+		display: block;
+		margin-top: 50px;
+	}
+	.footer__social-block h4 { margin: 0; }
+	.footer__socials { gap: 8px; margin-top: 16px; }
+	.footer__socials a,
+	.footer__socials img { width: 48px; height: 48px; }
+
+	/* приложения: только кнопки магазинов 56×56, без QR */
+	.footer__col--app {
+		display: block;
+		margin-top: 32px;
+	}
+	.footer__app { margin-top: 16px; gap: 0; }
+	.footer__qr { display: none; }
+	.footer__stores { flex-direction: row; gap: 8px; }
+
+	/* ссылки компании: без заголовка */
+	.footer__col--company h4 { display: none; }
+	.footer__col--company > a {
+		order: 9;
+		font-size: 13px;
+		line-height: 26px;
+	}
+	.footer__col--company > a:first-of-type { margin-top: 29px; }
+
+	.footer__site,
+	.footer__legal {
+		position: static;
+		font-size: 13px;
+		line-height: 18.5px;
+		white-space: normal;
+	}
+	.footer__site { margin-top: 28px; }
+	.footer__legal { margin-top: 8px; }
 }
