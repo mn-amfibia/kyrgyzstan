@@ -947,6 +947,8 @@ main {
 	white-space: nowrap;
 }
 .route__flag-ico { width: 16px; height: 12px; flex: none; }
+/* флаг-картинка (KG): скругление rx 2 из 16×12, как у флага РФ; в % — чтобы масштабировалось на телефоне */
+img.route__flag-ico { border-radius: 12.5% / 16.667%; }
 
 /* Направление 24/28, две строки; «Уточнить цену» 24px */
 .route__name {
@@ -1248,6 +1250,21 @@ html[lang="ky"] .fly__label { width: 384px; }
 	transition: color .15s ease;
 }
 .footer__col > a:hover { color: var(--white); }
+/* ссылки внутри обёрток .footer__links (нужны для мобильного аккордеона) —
+   на десктопе выглядят так же, как обычные ссылки колонки */
+@media (min-width: 768px) {
+	.footer__links > a {
+		display: block;
+		width: max-content;
+		font-size: 15px;
+		font-weight: 500;
+		line-height: 32px;
+		color: rgba(255,255,255,.6);
+		white-space: nowrap;
+		transition: color .15s ease;
+	}
+	.footer__links > a:hover { color: var(--white); }
+}
 
 /* QR 259×259 (белая плашка r 19) + 4 кнопки магазинов 56×56 r 12, шаг 68 */
 .footer__app {
