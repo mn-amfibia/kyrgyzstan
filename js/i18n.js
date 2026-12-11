@@ -259,7 +259,15 @@
 			const tr = translate(unitText(el));
 			if (tr == null) return;
 			const orig = el.innerHTML;
-			el.innerHTML = tr.split('\n').map(esc).join('<br> ');
+			// классы переносов (br-m — только телефон, br-d — только десктоп) сохраняем,
+			// иначе перенос «для телефона» появится и на десктопе
+			const brCls = Array.from(el.querySelectorAll('br')).map((b) => b.className);
+			const parts = tr.split('\n').map(esc);
+			el.innerHTML = parts.map((p, i) => {
+				if (i === 0) return p;
+				const cls = brCls.length === parts.length - 1 ? brCls[i - 1] : '';
+				return (cls ? `<br class="${cls}"> ` : '<br> ') + p;
+			}).join('');
 			unitState.set(el, { orig, out: el.innerHTML });
 		} else if (st && el.innerHTML === st.out) {
 			el.innerHTML = st.orig;
