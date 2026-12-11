@@ -93,6 +93,7 @@
 		/* ---------- Промокод ---------- */
 		'Экономьте с промокодом': 'Промокод менен үнөмдөңүз',
 		'Скидка 15% на авиабилеты для более выгодного перелёта': 'Пайдалуу учуу үчүн авиабилеттерге 15% арзандатуу',
+		'Скидка 15% на авиабилеты\n для более выгодного перелёта': 'Пайдалуу учуу үчүн\nавиабилеттерге 15% арзандатуу',
 		'промокод действует\nдо 31 декабря 2026 года': 'промокод 2026-жылдын\n31-декабрына чейин жарактуу',
 		'Скопировать промокод INTAVIATUTU': 'INTAVIATUTU промокодун көчүрүү',
 		'Скопировано': 'Көчүрүлдү',
@@ -328,10 +329,19 @@
 			const want = lang === 'ky' ? img.dataset.srcKy : img.dataset.srcRu;
 			if (img.getAttribute('src') !== want) img.setAttribute('src', want);
 		});
+		// <source> внутри <picture> (отдельные картинки для телефона)
+		document.querySelectorAll('source[data-srcset-ky]').forEach((src) => {
+			if (!src.dataset.srcsetRu) src.dataset.srcsetRu = src.getAttribute('srcset');
+			const want = lang === 'ky' ? src.dataset.srcsetKy : src.dataset.srcsetRu;
+			if (src.getAttribute('srcset') !== want) src.setAttribute('srcset', want);
+		});
 	}
 	// заранее подгружаем кыргызские картинки, чтобы при переключении не мигало
 	function preloadKy() {
 		document.querySelectorAll('img[data-src-ky]').forEach((img) => { new Image().src = img.dataset.srcKy; });
+		document.querySelectorAll('source[data-srcset-ky]').forEach((src) => {
+			if (matchMedia(src.media).matches) new Image().src = src.dataset.srcsetKy;
+		});
 	}
 
 	function setLang(next, save) {
