@@ -331,6 +331,7 @@ input:focus { outline: none; }
 /* Обёртка иконки — тоже flex, иначе svg садится на базовую линию текста
    и стрелка уезжает на 3px вверх от центра */
 .search__swap span { display: flex; }
+.search__swap-v { display: none !important; }
 .search__swap svg {
 	display: block;
 	width: 22px; height: 22px;
@@ -1348,3 +1349,187 @@ html[lang="ky"] .fly__label { width: 384px; }
    1920px — большие мониторы
    ========================================================================= */
 
+/* =========================================================================
+   МОБИЛЬНАЯ ВЕРСИЯ (до 767px) — по макету 390, всё тянется по ширине экрана.
+   Поля по бокам 16px. Десктопные правила выше не меняются.
+   ========================================================================= */
+@media (max-width: 767px) {
+
+	/* ---------- Шапка + первый экран ---------- */
+	.head-wrap .container {
+		width: 100%;
+		padding: 0 16px;
+	}
+
+	/* Шапка: высота 52, логотип 79×21 (y 14), переключатель 139×40 (y 4) */
+	.head-wrap .top-inner {
+		height: 52px;
+		padding-top: 4px;
+		align-items: flex-start;
+	}
+	.logo-link { gap: 6px; margin-top: 7px; }
+	.logo { height: 29px; }                          /* видимая часть ≈79×21 */
+	.logo-badge {
+		align-self: flex-start;
+		height: 21px;
+		margin: 2px 0 0;
+		padding: 0 8px;
+		font-size: 10px;
+	}
+	.logo-badge::before { border-radius: 6px; background: rgba(255,255,255,.2); }
+
+	.lang { border-radius: 10px; }
+	.lang__item { font-size: 15px; }
+
+	/* Самолёт — над заголовком, по центру, видимая часть 363×181 */
+	.head-wrap .hero__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding-top: 6px;
+		text-align: center;
+	}
+	.hero__plane {
+		position: relative;
+		top: auto;
+		right: auto;
+		order: -1;
+		align-self: flex-start;
+		width: 99.2vw;
+		max-width: none;
+		margin: -9.2vw 0 0 calc(-16px - 1.1vw);
+	}
+
+	/* Заголовок 31/33, заглавные, по центру */
+	.hero__title {
+		margin-top: -3px;
+		font-size: 31px;
+		font-weight: 700;
+		line-height: 33px;
+		text-transform: uppercase;
+	}
+
+	/* Плашки — столбиком, по центру, высота 36 */
+	.hero__pills {
+		flex-direction: column;
+		align-items: center;
+		gap: 16px;
+		margin-top: 9px;
+	}
+	.pill {
+		height: 36px;
+		padding: 0 11px;
+		gap: 10px;
+		font-size: 17px;
+	}
+	.pill::before { border-radius: 7px; background: rgba(255,255,255,.2); transform: skewX(-12deg); }
+	.pill__shield { width: 17px; height: 17px; }
+	.pill__stars { font-size: 17px; letter-spacing: 1px; }
+
+	/* Карты оплаты 40×24, шаг 46 */
+	.paycards {
+		justify-content: center;
+		gap: 6px;
+		margin-top: 16px;
+	}
+	.paycards img { width: 40px; height: 24px; object-fit: fill; }
+
+	/* ---------- Форма поиска ----------
+	   Откуда/Куда — один белый блок (линия-разделитель фиолетовая),
+	   ниже Когда | Обратно, Кто летит, кнопка. Скругление 14, зазоры 8. */
+	.search {
+		align-self: stretch;
+		grid-template-columns: 1fr 1fr;
+		grid-template-areas:
+			"from from"
+			"to   to"
+			"date ret"
+			"pax  pax"
+			"btn  btn";
+		gap: 0 2px;
+		height: auto;
+		margin-top: 16px;
+		text-align: left;
+	}
+	.search__field {
+		height: 56px;
+		padding: 0 16px;
+		gap: 3px;
+	}
+	.search__field[data-role="from"] { grid-area: from; border-radius: 14px 14px 0 0; height: 56px; }
+	.search__field[data-role="to"]   { grid-area: to;   border-radius: 0 0 14px 14px; height: 56px; margin-top: 2px; }
+	.search__field[data-role="date"] { grid-area: date; border-radius: 14px 0 0 14px; margin-top: 8px; }
+	.search__field[data-role="return"] { grid-area: ret; border-radius: 0 14px 14px 0; margin-top: 8px; }
+	.search__field[data-role="pax"]  { grid-area: pax;  border-radius: 14px; margin-top: 8px; }
+
+	.search__label {
+		font-size: 13px;
+		line-height: 15px;
+		color: #6B6F8F;
+	}
+	.search__input,
+	.search__value {
+		font-size: 17px;
+		font-weight: 600;
+		line-height: 20px;
+	}
+	.search__input { padding: 0; margin-left: -1px; }
+
+	/* Кнопка «поменять местами» — квадрат 48×48 r 12 справа на линии раздела */
+	.search__swap {
+		grid-area: from;
+		align-self: end;
+		justify-self: end;
+		position: relative;
+		z-index: 2;
+		width: 40px;
+		height: 40px;
+		margin: 0 16px -21px 0;
+		border-radius: 11px;
+		background: var(--white);
+		box-shadow: 0 2px 8px rgba(22, 28, 47, .10);
+	}
+	.search__swap-h { display: none !important; }
+	.search__swap-v { display: block !important; }
+	.search__swap svg {
+		width: 22px; height: 22px;
+		stroke: var(--ink);
+		stroke-width: 2;
+	}
+
+	.search__submit {
+		grid-area: btn;
+		height: 56px;
+		margin-top: 12px;
+		border-radius: 14px;
+		font-size: 17px;
+		font-weight: 500;
+	}
+
+	/* Выпадающие окна — на ширину формы */
+	.suggest { width: 100%; }
+	.cal,
+	.pax {
+		position: absolute;
+		left: 0;
+		right: 0;
+		width: auto;
+		transform: none;
+		max-width: none;
+	}
+	.search__field[data-role="return"] .cal { left: auto; right: 0; }
+	.search__field[data-role="date"] .cal,
+	.search__field[data-role="return"] .cal { width: calc(200% + 2px); }
+	.search__field[data-role="return"] .cal { left: auto; right: 0; }
+	.cal { padding: 16px 12px 14px; }
+	.cal__day { width: 40px; height: 40px; line-height: 40px; }
+
+	/* Подсказки под формой на телефоне не показываем */
+	.hints { display: none; }
+
+	/* Белый лист снизу: фиолетовый виден 25px под кнопкой */
+	.hero { padding-bottom: 61px; }
+
+	/* Пока остальные блоки не адаптированы — без горизонтальной прокрутки */
+	html { overflow-x: hidden; }
+}
