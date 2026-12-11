@@ -26,7 +26,7 @@ const DIR_LABEL = { ru: 'В Россию', kg: 'В Кыргызстан' };
 const FLAG = {
 	// флажки 16×12 со скруглением, как в макете
 	ru: '<svg class="route__flag-ico" viewBox="0 0 16 12" aria-hidden="true"><rect width="16" height="12" rx="2" fill="#1A47B8"/><path d="M2 0h12a2 2 0 0 1 2 2v2H0V2a2 2 0 0 1 2-2Z" fill="#fff"/><path d="M0 8h16v2a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V8Z" fill="#F93939"/></svg>',
-	kg: '<svg class="route__flag-ico" viewBox="0 0 16 12" aria-hidden="true"><rect width="16" height="12" rx="2" fill="#F93939"/><g fill="#FFDA2C"><circle cx="8" cy="6" r="3.3"/></g><circle cx="8" cy="6" r="2" fill="#F93939"/><circle cx="8" cy="6" r="1.6" fill="#FFDA2C"/><path d="M6.5 6h3M8 4.5v3M7 5l2 2M9 5 7 7" stroke="#F93939" stroke-width=".4"/></svg>',
+	kg: '<img class="route__flag-ico" src="assets/flag-kg-mini.png" alt="" aria-hidden="true">',
 };
 
 /* ---------------- Рендер карточек направлений ---------------- */
@@ -1022,6 +1022,24 @@ function initFlyCta() {
 	});
 }
 
+/* ---------------- Подвал на телефоне: разделы раскрываются по нажатию ---------------- */
+function initFooterAccordion() {
+	document.querySelectorAll('.footer__acc').forEach((h) => {
+		h.setAttribute('role', 'button');
+		h.setAttribute('tabindex', '0');
+		h.setAttribute('aria-expanded', 'false');
+		const toggle = () => {
+			if (!window.matchMedia('(max-width: 767px)').matches) return;
+			const open = h.classList.toggle('is-open');
+			h.setAttribute('aria-expanded', String(open));
+		};
+		h.addEventListener('click', toggle);
+		h.addEventListener('keydown', (e) => {
+			if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+		});
+	});
+}
+
 /* ---------------- Старт ---------------- */
 document.addEventListener('DOMContentLoaded', () => {
 	renderRoutes();
@@ -1032,4 +1050,5 @@ document.addEventListener('DOMContentLoaded', () => {
 	initSearch();
 	initFlyCta();
 	initFaq();
+	initFooterAccordion();
 });

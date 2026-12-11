@@ -131,6 +131,7 @@
 		'путешествуют с нами': 'биз менен саякаттайт',
 		'23 года делаем\nпоездки удобнее': '23 жыл бою\nсапарды ыңгайлуу\nкылып келебиз',
 		'Услуга возврата\nполной стоимости\nбилета': 'Билеттин толук\nбаасын кайтаруу\nкызматы',
+		'Услуга возврата\nполной\nстоимости\nбилета': 'Билеттин толук\nбаасын кайтаруу\nкызматы',
 		'Реальная\nподдержка\nна всём пути': 'Бүт жол бою\nчыныгы\nколдоо',
 
 		/* ---------- FAQ ---------- */
@@ -258,7 +259,7 @@
 			const tr = translate(unitText(el));
 			if (tr == null) return;
 			const orig = el.innerHTML;
-			el.innerHTML = tr.split('\n').map(esc).join('<br>');
+			el.innerHTML = tr.split('\n').map(esc).join('<br> ');
 			unitState.set(el, { orig, out: el.innerHTML });
 		} else if (st && el.innerHTML === st.out) {
 			el.innerHTML = st.orig;
